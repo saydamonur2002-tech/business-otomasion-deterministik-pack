@@ -62,6 +62,44 @@ veya stdin ile:
 echo '{"cikti":"kelime_listesi","girdiler":{"metin":"ifade"},"uygulama":"metin_araclari","kabul":"gelistirme","maks_derinlik":2}' | python3 eslestirici_mini_app.py --stdin
 ```
 
+## MCP sunucusu
+
+Model Context Protocol üzerinden stdio ile çalışır:
+
+```bash
+python3 mcp_server.py
+```
+
+Sunucu `eslestir` adlı araç sağlar. MCP istemcisinde araç girdileri, `eslestir` API'sindeki parametrelerle aynıdır.
+
+## Otomasyon betiği
+
+Yerel doğrulama ve JSON çıktısı:
+
+```bash
+python3 otomasyon_betigi.py --dogrula
+python3 otomasyon_betigi.py --stdin --dogrula --cikti-dosyasi sonuc.json
+python3 -m unittest -v
+```
+
+## Zincir doğrulayıcı teslimatı
+
+Remote branch'te eklenen kaynak ZIP: `zincir-dogrulayici-6_2_1-b-teslim.zip`.
+
+Çalıştırılabilir çekirdek bileşenler repoda `teslimatlar/zincir-dogrulayici-6.2.1-b/` altında tutulur:
+
+- `eslestirici/skillpack-eslestirici-1.3.0-b/`: standart eşleştirici paketi
+- `dogrulayici/zincir-dogrulayici-6.2.1-b.zip`: doğrulayıcı ZIP'i
+- `yurutucu/dogrula.py`: sıfır-toplam yerel yürütücü
+- `OKU.md` ve `OZET.md`: kullanım ve çıktı özeti
+
+Standart eşleştirici paketi doğrudan çalıştırılabilir:
+
+```bash
+printf '%s\n' '{"cikti":"kelime_listesi","girdiler":{"metin":"ifade"},"uygulama":"metin_araclari","kabul":"gelistirme","maks_derinlik":2}' |
+  python3 teslimatlar/zincir-dogrulayici-6.2.1-b/eslestirici/skillpack-eslestirici-1.3.0-b/tool/main.py
+```
+
 ---
 
 ## Özellikler
