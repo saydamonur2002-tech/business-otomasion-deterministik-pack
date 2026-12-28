@@ -1,114 +1,100 @@
 # Business Otomasyon Deterministik Pack
 
-**Tek dosyalı, kurulumu kolay, deterministik otomasyon eşleştirici.**
+**İşe özel deterministik otomasyon. Bağımsız, otonom ve eş zamanlı koordine edilen paketler.**
 
-Aplikasyonlarda tekrar eden işleri zincirlemek için tasarlanmış basit bir modül. Dış bağımlılık yok, tek Python dosyası. Girdi etiketlerinden istenen çıktıya giden aday planları anında listeler.
+Bu proje genel amaçlı bir yapay zekâ değil, kapsamı önceden belirlenmiş aplikasyon işlerini otomatikleştirmek için tasarlanmış modüler bir otomasyon sistemidir.
 
----
+## Amaç ve kapsam
 
-## Ne işe yarar?
+- Her paket, yalnızca kendisine tanımlanan işi gerçekleştirir.
+- Paketler işlevlerine göre özelleştirilir; farklı görev kümeleri birbirinden ayrık tutulur.
+- Birden fazla bağımsız paket gerektiğinde eş zamanlı olarak koordine edilebilir.
+- Amaç tek bir modele mümkün olan en fazla işi yüklemek değil, her işi uygun ve dar kapsamlı otomasyona vermektir.
+- Aynı koşullarda aynı girdinin aynı sonucu üretmesi, sonuçların doğrulanabilir olması ve belirsiz sonuçların kesinmiş gibi sunulmaması esastır.
 
-Aplikasyonlarında (metin araçları, tablo araçları vb.) **basit ve kolay kurulabilen otomasyon** sağlar.
+Sistem LLM değildir ve çalışması için dil modeli gerektirmez. Genel amaçlı karar verme, öğrenme veya bağımsız biçimde görev kapsamını genişletme iddiası taşımaz.
 
-- “Bu girdilerden şu çıktıyı nasıl üretirim?” sorusuna cevap verir.
-- Mevcut küçük araçları (skillpack’leri) otomatik olarak zincirler.
-- Kurulum: dosyayı kopyala, `import` et, çağır. Bitti.
+## Uygulama alanı
 
-Tek satırlık API ile kullanılır:
+Tanımlı girdi ve çıktı sözleşmelerine sahip tekrarlanabilir aplikasyon görevleri; veri işleme, iş kurallarının denetlenmesi ve ayrık görevlerin koordinasyonu.
 
-```python
-from eslestirici_mini_app import eslestir
+Her kullanım alanı kendi iş kurallarına göre özelleştirilir. Veritabanı ve diğer dış sistemlere ilişkin işlemler, uygulamaya özel entegrasyonlar üzerinden gerçekleştirilir.
 
-sonuc = eslestir(
-    cikti="kelime_listesi",
-    girdiler={"metin": "ifade"},
-    uygulama="metin_araclari",
-    kabul="gelistirme",
-    maks_derinlik=2
-)
-```
+## Kullanım
 
----
-
-## Çalışma Mekanizması
-
-Eşleştirme **Leibniz tarzı asal çarpım** ile yapılır (bölünebilirlik).
-
-1. **Etiketler → asal sayılar**  
-   Her etiket (metin, liste, tamsayı vb.) bir veya daha fazla asal özelliğin çarpımıdır.
-
-2. **Arşiv taraması**  
-   Seçilen uygulama kümesi içindeki araçlar (skillpack’ler) filtrelenir. Kabul moduna göre (`yayin` / `gelistirme`) geçerli olanlar alınır.
-
-3. **Geriye doğru arama**  
-   İstenen çıktı etiketinden başlanır. Hangi araçların çıktısı bu etiketi üretebiliyorsa (bölünebilirlik) onlar aday olur. Girdileri için aynı işlem özyinelemeli olarak tekrarlanır (derinlik sınırına kadar).
-
-4. **Plan üretimi**  
-   Bulunan zincirler adım sayısına göre sıralanır, tekrarlar elenir, en kısa ve en uygun adaylar döndürülür.
-
-Sonuç deterministiktir: aynı girdi her zaman aynı plan listesini üretir.
-
----
-
-## Hızlı Başlangıç
+Yerel otomasyon modülü:
 
 ```bash
 python3 eslestirici_mini_app.py
 ```
 
-veya stdin ile:
+Yerel doğrulama ve test:
 
 ```bash
-echo '{"cikti":"kelime_listesi","girdiler":{"metin":"ifade"},"uygulama":"metin_araclari","kabul":"gelistirme","maks_derinlik":2}' | python3 eslestirici_mini_app.py --stdin
+python3 otomasyon_betigi.py --dogrula
+python3 -m unittest -v
 ```
 
-## MCP sunucusu
-
-Model Context Protocol üzerinden stdio ile çalışır:
+MCP üzerinden kullanım:
 
 ```bash
 python3 mcp_server.py
 ```
 
-Sunucu `eslestir` adlı araç sağlar. MCP istemcisinde araç girdileri, `eslestir` API'sindeki parametrelerle aynıdır.
+Bu README, kullanım kapsamını ve ölçülen sonuçları açıklar; ayrıntılı iç mekanizma ve özel tasarım kuralları kapsam dışındadır.
 
-## Otomasyon betiği
+## Test sonuçları — 29 Aralık 2026
 
-Yerel doğrulama ve JSON çıktısı:
+Aşağıdaki değerler farklı koşuların ölçümleridir; tek bir üretim testi veya birbirine eklenebilir benzersiz görev sayıları olarak değerlendirilmemelidir. B sürümünün ek doğrulama ve insan denetimi içeren deneysel değişiklikleri ayrı dalda test edilmiştir; ana dalın parçası oldukları varsayılmamalıdır.
 
-```bash
-python3 otomasyon_betigi.py --dogrula
-python3 otomasyon_betigi.py --stdin --dogrula --cikti-dosyasi sonuc.json
-python3 -m unittest -v
-```
+| Test | Ölçülen sonuç |
+| --- | ---: |
+| B sürümü, ayrık görev yükü | 50.000 / 50.000 doğru |
+| İlk yük testinde paket çağrısı | 60.000 |
+| İlk yük testinde süre | 144,77 sn |
+| Kalıcı iş akışı koordinasyonu | 1.584 / 1.584 tamamlandı |
+| Ek sonuç doğrulaması, ayrı deney dalı | 5.000 / 5.000 doğru |
+| İnsan denetimi kuralları, yerel birim testleri | 23 / 23 geçti |
+| Aynı deney dalında GitHub Actions | 15 geçti, 8 atlandı |
+| Karar sınırı ve belirsizlik testi | 239 / 340 doğrudan doğrulandı, 101 denetime ayrıldı |
+| Denetime ayrılan sonuçların bağımsız kontrolü | 101 / 101 gerçek sonuç bağımsız olarak belirlendi |
+| Veri yönetimi ve eş zamanlı yük testi | 13.568 / 13.568 beklenen sonuç |
+| Veri yönetimi testinde yanlış işlem / bütünlük hatası | 0 |
 
-## Zincir doğrulayıcı teslimatı
+Karar sınırı testinde denetime ayrılan 101 durumun 39'unda ilk sonuç doğru fakat otomatik doğrulama tamamlanamamış, 62'sinde ilk otomasyon kesin sonuç üretememiştir. Bağımsız kontrol bu 101 durumu aydınlatmıştır; bu, otomasyonun hepsini kendiliğinden çözdüğü veya insan onayının tamamlandığı anlamına gelmez.
 
-Remote branch'te eklenen kaynak ZIP: `zincir-dogrulayici-6_2_1-b-teslim.zip`.
+### Veri yönetimi ve iş yükü
 
-Çalıştırılabilir çekirdek bileşenler repoda `teslimatlar/zincir-dogrulayici-6.2.1-b/` altında tutulur:
+Yerel SQLite veritabanında sentetik kayıtlar üzerinde gerçek okuma, ekleme, güncelleme, silme, özetleme ve ilişki görevleri çalıştırılmıştır. Paketler iş kurallarını denetlemiş, veritabanı işlemleri harici test entegrasyonu tarafından yürütülmüştür. 16 ayrık veri kümesi ve 1 milyon kayda kadar veri kullanılmıştır.
 
-- `eslestirici/skillpack-eslestirici-1.3.0-b/`: standart eşleştirici paketi
-- `dogrulayici/zincir-dogrulayici-6.2.1-b.zip`: doğrulayıcı ZIP'i
-- `yurutucu/dogrula.py`: sıfır-toplam yerel yürütücü
-- `OKU.md` ve `OZET.md`: kullanım ve çıktı özeti
+| Görev sayısı | Süre (sn) | Görev/sn |
+| ---: | ---: | ---: |
+| 256 | 0,90 | 282,96 |
+| 512 | 1,76 | 291,14 |
+| 1.024 | 3,42 | 299,68 |
+| 2.048 | 7,09 | 288,75 |
+| 4.096 | 15,52 | 263,87 |
 
-Standart eşleştirici paketi doğrudan çalıştırılabilir:
+Tablo: 100.000 başlangıç kaydı, 4 eş zamanlı işçi. İş yükü 16 kat arttığında süre 17,16 kat arttı. Bu test aralığında süre artışı yaklaşık doğrusaldır; ölçülen kuvvet yasası üssü 1,025'tir. Bu, genel bir karmaşıklık garantisi veya üstel hızlanma iddiası değildir.
 
-```bash
-printf '%s\n' '{"cikti":"kelime_listesi","girdiler":{"metin":"ifade"},"uygulama":"metin_araclari","kabul":"gelistirme","maks_derinlik":2}' |
-  python3 teslimatlar/zincir-dogrulayici-6.2.1-b/eslestirici/skillpack-eslestirici-1.3.0-b/tool/main.py
-```
+| Eş zamanlı işçi | Görev/sn | 1 işçiye göre hızlanma |
+| ---: | ---: | ---: |
+| 1 | 86,98 | 1,00× |
+| 2 | 163,41 | 1,88× |
+| 4 | 278,96 | 3,21× |
+| 8 | 385,13 | 4,43× |
+
+Tablo: aynı 1.024 görev, 100.000 başlangıç kaydı. Veri yönetimi koşularının toplamında 15.331 paket çağrısı, 10.015 izinli görev, 3.553 doğru biçimde reddedilen görev ve 4.879 kayıt değiştiren işlem doğrulandı.
+
+### Ölçümlerin sınırları
+
+- Bu sonuçlar belirli test verileri, donanım, sürümler ve yerel çalışma ortamı için geçerlidir.
+- Veri yönetimi deneyi gerçek SQL üzerinde yapılmıştır; canlı uzak sunucu veya üretim API testi değildir.
+- Aynı 1.024 görevli referans koşusunda doğrudan SQL ve referans iş kuralı uygulaması 1.016,22 görev/sn; paketli doğrulama 299,68 görev/sn üretmiştir. Ek doğrulamanın işlem maliyeti vardır.
+- Ek doğrulamalı 5.000 görev koşusu 142,82 görev/sn, önceki aynı iş yükü 378,59 görev/sn üretmiştir.
+- Önceki standart eşleştirici testinde mevcut beklenti uyuşmazlıkları nedeniyle 35/39 test geçmiştir. Atlanan GitHub testleri yerel çalıştırılabilir paketlerin repoda bulunmamasından kaynaklanır.
+- Bu ölçümler bütün sektörler için doğruluk, verimlilik, LLM üstünlüğü veya genel matematiksel karmaşıklık iddiası oluşturmaz.
 
 ---
 
-## Özellikler
-
-- Sıfır dış bağımlılık
-- Tek dosya, anında çalışır
-- Deterministik ve tekrarlanabilir
-- Kolay genişletilebilir arşiv (yeni araç eklemek için sadece veri güncellenir)
-
----
-
-**Business Otomasyon Deterministik Pack** — Aplikasyonlarında basit otomasyon için.
+**Yaklaşım:** Dar kapsam. İşe özel paket. Ayrık görev. Eş zamanlı koordinasyon.
