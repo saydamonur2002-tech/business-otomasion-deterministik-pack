@@ -1,0 +1,193 @@
+name: APE vs B read-only benchmark
+
+on:
+  push:
+    branches: ['benchmark/ape-b-20261228']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  same-machine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned official APE 2.6.0
+        run: |
+          curl -fL --retry 3 --max-time 120 'https://repo.maven.apache.org/maven2/org/workflomics/APE/2.6.0/APE-2.6.0-executable.jar' -o "$RUNNER_TEMP/ape.jar"
+          sha256sum "$RUNNER_TEMP/ape.jar"
+          java -version
+          python --version
+          lscpu | head -25
+      - name: Compare real planners with identical archive types
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BENCH_DIR="$RUNNER_TEMP/benchmark"
+          mkdir -p "$BENCH_DIR"
+          cat > "$BENCH_DIR/Bench.java" <<'JAVA'
+          import nl.uu.cs.ape.APE;
+          import java.util.*;
+          public class Bench {
+            static void run(APE ape, String config, String phase) throws Exception {
+              long t = System.nanoTime();
+              var solutions = ape.runSynthesis(config);
+              ArrayList<String> paths = new ArrayList<>();
+              for (int i=0; i<solutions.size(); i++) {
+                ArrayList<String> path = new ArrayList<>();
+                for (var node : solutions.get(i).getModuleNodes()) path.add(node.getNodeLabel());
+                paths.add(String.join(">", path));
+              }
+              Collections.sort(paths);
+              double ms = (System.nanoTime()-t)/1e6;
+              System.out.println("BENCH|"+phase+"|"+config+"|"+ms+"|"+String.join(";", paths));
+            }
+            public static void main(String[] args) throws Exception {
+              if (args[0].equals("cold")) {
+                run(new APE(args[1]),args[1],"cold");
+              } else {
+                APE ape = new APE(args[1]);
+                List<String> configs = new ArrayList<>(Arrays.asList(args).subList(1,args.length));
+                Random rng = new Random(20261228);
+                for (int i=0; i<18; i++) {
+                  Collections.shuffle(configs,rng);
+                  for (String c: configs) run(ape,c,i<3?"warmup":"warm");
+                }
+              }
+            }
+          }
+          JAVA
+          javac -cp "$RUNNER_TEMP/ape.jar" "$BENCH_DIR/Bench.java"
+          python - <<'PY'
+          import os, json, time, subprocess, statistics, random, sys, importlib.util, collections
+          from pathlib import Path
+          root=Path('teslimatlar/zincir-dogrulayici-6.2.1-b/eslestirici/skillpack-eslestirici-1.3.0-b').resolve()
+          work=Path(os.environ['BENCH_DIR'])
+          jar=Path(os.environ['RUNNER_TEMP'])/'ape.jar'
+          main=root/'tool/main.py'
+          rows=[json.loads(s) for s in (root/'assets/arsiv.jsonl').read_text().splitlines() if s]
+          tools=[r for r in rows if r['kume'].startswith('metin_araclari/')]
+          assert len(tools)==6, len(tools)
+          labels=json.loads((root/'assets/sozluk.json').read_text())['etiketler']
+          types=sorted({t for r in tools for k in ('girdi','cikti') for t in r[k].values()})
+          # APE hierarchy follows the actual B ordered feature-subsequence relation.
+          def sub(a,b):
+              it=iter(b)
+              return all(any(x==y for y in it) for x in a)
+          parents={t:[p for p in types if p!=t and sub(labels[p],labels[t]) and not any(q not in (p,t) and sub(labels[p],labels[q]) and sub(labels[q],labels[t]) for q in types)] for t in types}
+          abstract={p for ps in parents.values() for p in ps}
+          iri='http://example.org/skillpack#'
+          ontology=['<?xml version="1.0"?>','<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">','<owl:Ontology rdf:about="http://example.org/skillpack"/>']
+          def cls(t,ps):
+              ontology.append('<owl:Class rdf:about="'+iri+t+'">'+''.join('<rdfs:subClassOf rdf:resource="'+(iri+p if p else 'http://www.w3.org/2002/07/owl#Thing')+'"/>' for p in ps or [None])+'</owl:Class>')
+          cls('ToolsTaxonomy',[])
+          cls('TypesTaxonomy',[])
+          for t in types:
+              cls(t,parents[t] or ['TypesTaxonomy'])
+              if t in abstract:
+                  cls(t+'_exact',[t])
+          def datatype(t,output=False):
+              return {'TypesTaxonomy':[t+'_exact' if output and t in abstract else t]}
+          funcs=[]
+          for r in tools:
+              name=r['kimlik'].split('@')[0]
+              op='op_'+name
+              cls(op,['ToolsTaxonomy'])
+              funcs.append({'id':name,'label':name,'taxonomyOperations':[op],'inputs':[datatype(x) for x in r['girdi'].values()],'outputs':[datatype(x,True) for x in r['cikti'].values()]})
+          ontology.append('</rdf:RDF>')
+          (work/'domain.owl').write_text('\n'.join(ontology))
+          (work/'tools.json').write_text(json.dumps({'functions':funcs}))
+          print('TAXONOMY',json.dumps(parents),flush=True)
+          print('TOOLS',json.dumps(funcs),flush=True)
+          cases={'ayir':('kelime_listesi',1,{'metin-ayir'}),'say':('tamsayi',1,{'metin-ayir'}),'sirala':('sirali_kelime_listesi',2,{'metin-ayir>liste-sirala'}),'alternatif':('liste_listesi',2,{'metin-ayir>liste-permutasyon','metin-ayir>liste-altdizi'})}
+          cfg={}
+          queries={}
+          for name,(output,depth,expected) in cases.items():
+              path=work/(name+'.json'); dst=work/('solutions-'+name); dst.mkdir()
+              payload={'ontology_path':str(work/'domain.owl'),'ontologyPrefixIRI':iri,'toolsTaxonomyRoot':'ToolsTaxonomy','dataDimensionsTaxonomyRoots':['TypesTaxonomy'],'tool_annotations_path':str(work/'tools.json'),'strict_tool_annotations':True,'solutions_dir_path':str(dst),'inputs':[datatype('metin')],'outputs':[datatype(output)],'solution_length':{'min':1,'max':depth},'solutions':100,'number_of_execution_scripts':0,'number_of_generated_graphs':0,'number_of_cwl_files':0,'tool_seq_repeat':False,'timeout(sec)':10,'debug_mode':False,'use_workflow_input':'ALL','use_all_generated_data':'ONE'}
+              path.write_text(json.dumps(payload)); cfg[name]=path
+              queries[name]={'uygulama':'metin_araclari','girdiler':{'metin':'metin'},'cikti':output,'maks_derinlik':depth}
+          spec=importlib.util.spec_from_file_location('bmatcher',main); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          def b_paths(ans):
+              assert not ans['kesildi'],ans
+              def path(node):
+                  if 'baslangic' in node:return []
+                  a=node['adim']
+                  return [s for k in sorted(a['girdiler']) for s in path(a['girdiler'][k])]+[a['paket']]
+              return sorted('>'.join(path(a['plan'])) for a in ans['adaylar'])
+          tests=collections.defaultdict(list)
+          outputs=collections.defaultdict(list)
+          failures=[]
+          def record(system,mode,name,ms,paths):
+              tests[(system,mode,name)].append(ms)
+              outputs[(system,mode,name)].append(sorted(paths))
+              if set(paths)!=cases[name][2] or len(paths)!=len(cases[name][2]):
+                  failures.append([system,mode,name,paths])
+          def invoke(cmd,stdin=None,timeout=45):
+              t=time.perf_counter_ns()
+              p=subprocess.run(cmd,input=stdin,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
+              elapsed=(time.perf_counter_ns()-t)/1e6
+              if p.returncode:
+                  print('PROCESS ERROR', p.returncode, p.stdout.decode(errors='replace')[-16000:],flush=True)
+                  raise RuntimeError('process failed')
+              return elapsed,p.stdout
+          cp=str(jar)+os.pathsep+str(work)
+          jcmd=['java','-cp',cp,'Bench']
+          def ape_records(raw):
+              lines=[s for s in raw.decode(errors='replace').splitlines() if s.startswith('BENCH|')]
+              if not lines:
+                  print('NO APE RESULTS',raw.decode(errors='replace')[-16000:],flush=True)
+                  raise RuntimeError('APE no results')
+              for line in lines:
+                  _,phase,file,ms,paths=line.split('|',4)
+                  yield phase,Path(file).stem,float(ms),paths.split(';') if paths else []
+          # Warm B: unmodified function, including its archive load each call.
+          rng=random.Random(20261228)
+          names=list(cases)
+          for i in range(18):
+              rng.shuffle(names)
+              for name in names:
+                  t=time.perf_counter_ns(); ans=m.aday_zincirleri_listele(queries[name]); paths=b_paths(ans); ms=(time.perf_counter_ns()-t)/1e6
+                  if i>=3: record('B','warm',name,ms,paths)
+          print('B warm completed',flush=True)
+          # Cold: alternate order on the same runner; include process startup.
+          for i in range(5):
+              rng.shuffle(names)
+              for name in names:
+                  order=['B','APE']; rng.shuffle(order)
+                  for system in order:
+                      if system=='B':
+                          elapsed,raw=invoke([sys.executable,str(main)],json.dumps(queries[name]).encode())
+                          ans=json.loads(raw); assert ans['ok'],ans
+                          record('B','cold',name,elapsed,b_paths(ans['result']))
+                      else:
+                          elapsed,raw=invoke(jcmd+['cold',str(cfg[name])])
+                          records=list(ape_records(raw)); assert len(records)==1,records
+                          phase,n,_,paths=records[0]; assert n==name
+                          record('APE','cold',name,elapsed,paths)
+                  print('COLD',i,name,'B',tests[('B','cold',name)][-1],'APE',tests[('APE','cold',name)][-1],'paths',outputs[('APE','cold',name)][-1],flush=True)
+          _,raw=invoke(jcmd+['warm']+[str(cfg[n]) for n in cases],timeout=300)
+          for phase,name,ms,paths in ape_records(raw):
+              if phase=='warm': record('APE','warm',name,ms,paths)
+          for name in cases:
+              for mode in ('cold','warm'):
+                  result={'case':name,'mode':mode,'expected':sorted(cases[name][2])}
+                  for system in ('B','APE'):
+                      key=(system,mode,name); vals=tests[key]
+                      assert len(vals)==(5 if mode=='cold' else 15),(key,vals)
+                      result[system]={'n':len(vals),'median_ms':round(statistics.median(vals),4),'min_ms':round(min(vals),4),'max_ms':round(max(vals),4),'correct':sum(set(p)==cases[name][2] and len(p)==len(cases[name][2]) for p in outputs[key]),'paths':outputs[key][0]}
+                  result['comparable']=all(result[s]['correct']==result[s]['n'] for s in ('B','APE'))
+                  if result['comparable']: result['ape_over_b']=round(result['APE']['median_ms']/result['B']['median_ms'],3)
+                  print('BENCH_RESULT',json.dumps(result,ensure_ascii=False),flush=True)
+          print('FAILURES',json.dumps(failures,ensure_ascii=False),flush=True)
+          if failures: sys.exit(2)
+          PY
