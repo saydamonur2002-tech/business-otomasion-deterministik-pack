@@ -10,6 +10,7 @@ Kullanım: python3 dogrula.py <sorgu.json> <ornek.json> <durum_klasoru>
 import hashlib, json, os, subprocess, sys, time
 from pathlib import Path
 from yansitma import komutu_coz, yansit, YansitmaHatasi
+from usta_denetimi import inceleme_hazirla
 
 ESL = Path(os.environ.get("ESL", "/home/user/w/esl/skillpack-eslestirici"))
 DOG = Path(os.environ.get("DOG", "/home/user/w/build/zincir-dogrulayici"))
@@ -45,7 +46,16 @@ def ekle(yol, satirlar):
 
 
 class AdimHatasi(Exception):
-    pass
+    def __init__(self, mesaj, inceleme=None):
+        super().__init__(mesaj)
+        self.inceleme = inceleme
+
+
+def _adim_inceleme(adim, girdi, durum, sonuc=None):
+    # Yalnız başarısız adımın insana gösterilecek geçici kanıtı.
+    return {"paket": adim.get("paket"), "surum": adim.get("surum"),
+            "cikti_alani": adim.get("cikti_alani"), "girdi": girdi,
+            "durum": durum, "dogrulanmamis_sonuc": sonuc}
 
 
 def paket_calistir(adim, girdi, onbellek, sayac, kurallar=None):
@@ -53,7 +63,7 @@ def paket_calistir(adim, girdi, onbellek, sayac, kurallar=None):
     try:
         anlam_komutu = komutu_coz(adim, girdi, kurallar)
     except YansitmaHatasi as h:
-        raise AdimHatasi(str(h)) from h
+        raise AdimHatasi(str(h), _adim_inceleme(adim, girdi, "anlam-belirsiz")) from h
     anahtar = (adim["paket"], adim["surum"], adim["cikti_alani"], adim.get("manifest_sha256"), adim.get("archive_sha256"), json.dumps(girdi, sort_keys=True), json.dumps(anlam_komutu["yonerge"], sort_keys=True))
     if anahtar in onbellek:
         return onbellek[anahtar]
@@ -61,28 +71,28 @@ def paket_calistir(adim, girdi, onbellek, sayac, kurallar=None):
     if "manifest_sha256" in adim:
         m = kok / "manifest.json"
         if not m.exists() or hashlib.sha256(m.read_bytes()).hexdigest() != adim["manifest_sha256"]:
-            raise AdimHatasi("paket yok ya da özet tutmuyor: " + adim["paket"])
+            raise AdimHatasi("paket yok ya da özet tutmuyor: " + adim["paket"], _adim_inceleme(adim, girdi, "paket-guvenilir-degil"))
     else:
-        raise AdimHatasi("ZIP paketi bu ortamda yok: " + adim["paket"])
+        raise AdimHatasi("ZIP paketi bu ortamda yok: " + adim["paket"], _adim_inceleme(adim, girdi, "paket-yok"))
     komut = ["tool/main"] if (kok / "tool/main").exists() else [sys.executable, "-B", "tool/main.py"]
     sayac["paket_cagrisi"] += 1
     try:
         kod, cikti = cagir(kok, girdi, komut)
     except Exception as h:
-        raise AdimHatasi("çağrı: %s" % h)
+        raise AdimHatasi("çağrı: %s" % h, _adim_inceleme(adim, girdi, "cagri-hatasi"))
     if kod != 0 or not cikti.get("ok"):
-        raise AdimHatasi("paket hata verdi: %s" % adim["paket"])
+        raise AdimHatasi("paket hata verdi: %s" % adim["paket"], _adim_inceleme(adim, girdi, "paket-hatasi", cikti))
     sonuc = cikti.get("result")
     if not isinstance(sonuc, dict):
-        raise AdimHatasi("paket sonucu nesne değil")
+        raise AdimHatasi("paket sonucu nesne değil", _adim_inceleme(adim, girdi, "sonuc-gecersiz", sonuc))
     if isinstance(sonuc, dict) and sonuc.get("durum") == "bilmiyorum":
-        raise AdimHatasi("paket bilmiyorum dedi: %s" % adim["paket"])
+        raise AdimHatasi("paket bilmiyorum dedi: %s" % adim["paket"], _adim_inceleme(adim, girdi, "bilmiyorum", sonuc))
     if adim["cikti_alani"] not in sonuc:
-        raise AdimHatasi("çıktı alanı yok")
+        raise AdimHatasi("çıktı alanı yok", _adim_inceleme(adim, girdi, "cikti-eksik", sonuc))
     try:
         onbellek[anahtar] = yansit(anlam_komutu, sonuc, DOG, sure=10.0-(time.monotonic()-t0))
     except YansitmaHatasi as h:
-        raise AdimHatasi(str(h)) from h
+        raise AdimHatasi(str(h), _adim_inceleme(adim, girdi, "yerel-kural-gecmedi", sonuc)) from h
     return onbellek[anahtar]
 
 
@@ -145,6 +155,7 @@ def dogrula(sorgu, ornek, durum):
     sira = k["result"]["sira"]
     durumlar = ["denenmedi"] * len(adaylar)
     onbellek, hatalar, sonuclar, dokunulan, yazilan = {}, {}, [], {}, {}
+    incelemeler = []  # yalnız bu çağrıda, Usta için; disk kaydı yok
     gecen = None
     for i in sira:
         anahtar = str(i)
@@ -154,6 +165,7 @@ def dogrula(sorgu, ornek, durum):
         except (AdimHatasi, subprocess.TimeoutExpired) as h:
             sonuc = {"durum": "hata"}
             hatalar[anahtar] = str(h)
+            incelemeler.append({"anahtar": anahtar, "neden": str(h), "adim": getattr(h, "inceleme", None)})
         sonuclar.append(dict(sonuc, anahtar=anahtar))
         girdi = {"aday": adaylar[i], "sonuc": sonuc, "ornek": ornek, "hafiza": hafiza}
         if not SURUM_B and yazilan:
@@ -164,6 +176,8 @@ def dogrula(sorgu, ornek, durum):
             raise SystemExit("doğrulayıcı: %s" % k)
         r = k["result"]
         durumlar[i] = r["durum"]
+        if r["durum"] != "gecti" and sonuc["durum"] == "cikti":
+            incelemeler.append({"anahtar": anahtar, "neden": "zincir-vektoru-gecmedi", "dogrulanmamis_sonuc": sonuc["deger"]})
         for kume, kh in r["hafiza"].items():          # dönen kümelerin hafızası o kümenin dosyasına yazılır
             hafiza_yaz(durum, kume, kh)
             hafiza[kume] = kh
@@ -189,6 +203,9 @@ def dogrula(sorgu, ornek, durum):
     if gecen is not None:
         # Yalnız başarıyla tamamlanan komutun nihai çıktısı geri yansır.
         r["yansitma"] = {"cikti": sorgu["cikti"], "deger": next(s["deger"] for s in sonuclar if s["anahtar"] == gecen)}
+    else:
+        # Yalnız kesin yanıt bulunmadığında Usta'ya döner; onay ya da yansıtma değildir.
+        r["usta_denetimi"] = inceleme_hazirla(karar, sorgu, {**ornek, "on_kurallar": kurallar}, incelemeler)
     r["_olcum"] = {"sure_sn": round(time.time() - t0, 2), "paket_cagrisi": sayac["paket_cagrisi"],
                    "dogrulayici_cagrisi": sayac["dogrulayici_cagrisi"], "hatalar": hatalar,
                    "hafiza_once": hafiza_once, "sonuclar": sonuclar}
