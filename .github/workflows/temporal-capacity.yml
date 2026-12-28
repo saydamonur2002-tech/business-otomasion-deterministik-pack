@@ -1,0 +1,58 @@
+name: Temporal capacity matched B load
+
+on:
+  push:
+    branches: ['benchmark/temporal-capacity-b-20261229']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned official Temporal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/temporal-bin"
+          curl -fsSL --retry 3 'https://api.github.com/repos/temporalio/cli/releases/tags/v1.11.0' -o "$RUNNER_TEMP/temporal-release.json"
+          export ASSET_URL=$(python -c 'import json,os; x=json.load(open(os.environ["RUNNER_TEMP"]+"/temporal-release.json")); print(next(a["browser_download_url"] for a in x["assets"] if "linux_amd64" in a["name"] and a["name"].endswith(".tar.gz")))')
+          echo "Temporal asset: $ASSET_URL"
+          curl -fL --retry 3 "$ASSET_URL" -o "$RUNNER_TEMP/temporal.tar.gz"
+          sha256sum "$RUNNER_TEMP/temporal.tar.gz"
+          tar -xzf "$RUNNER_TEMP/temporal.tar.gz" -C "$RUNNER_TEMP/temporal-bin"
+          "$RUNNER_TEMP/temporal-bin/temporal" --version
+          python -m pip install 'temporalio==1.22.0'
+          python --version
+          lscpu | head -25
+          free -m
+      - name: Run Temporal SQLite service and identical jobs directly on B
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > benchmarks/temporal_flow.py <<'PY'
+          from datetime import timedelta
+          from temporalio import workflow
+          from temporalio.common import RetryPolicy
+
+          @workflow.defn
+          class AutomationWorkflow:
+              @workflow.run
+              async def run(self,i:int)->dict:
+                  return await workflow.execute_activity(
+                      "compute_task",i,result_type=dict,
+                      start_to_close_timeout=timedelta(seconds=10),
+                      retry_policy=RetryPolicy(maximum_attempts=1),
+                  )
+          PY
+          "$RUNNER_TEMP/temporal-bin/temporal" server start-dev --headless --db-filename "$RUNNER_TEMP/temporal-load.db" --ip 127.0.0.1 --port 7233 >"$RUNNER_TEMP/temporal-server.log" 2>&1 &
+          temporal_pid=$!
+          trap 'kill "$temporal_pid" 2>/dev/null || true; tail -n 25 "$RUNNER_TEMP/temporal-server.log" || true' EXIT
+          python benchmarks/temporal_capacity.py --root teslimatlar/zincir-dogrulayici-6.2.1-b/eslestirici/skillpack-eslestirici-1.3.0-b
