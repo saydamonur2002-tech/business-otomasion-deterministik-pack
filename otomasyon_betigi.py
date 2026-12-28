@@ -40,7 +40,7 @@ def main() -> int:
             request = json.loads(args.girdi.read_text(encoding="utf-8"))
         else:
             request = dict(DEFAULT_REQUEST)
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         print(json.dumps({"ok": False, "error": f"Geçersiz JSON: {exc}"}, ensure_ascii=False))
         return 2
     except OSError as exc:
@@ -54,7 +54,11 @@ def main() -> int:
         return 2
 
     if args.dogrula:
-        tekrar = calistir(request)
+        try:
+            tekrar = calistir(request)
+        except Exception as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+            return 2
         canonical_once = json.dumps(report, ensure_ascii=False, sort_keys=True)
         canonical_twice = json.dumps(tekrar, ensure_ascii=False, sort_keys=True)
         report["dogrulama"] = {

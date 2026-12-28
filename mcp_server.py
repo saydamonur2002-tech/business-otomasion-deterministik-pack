@@ -2,6 +2,7 @@
 """MCP stdio sunucusu: eslestirici_mini_app'i MCP aracina baglar."""
 
 import json
+import math
 import sys
 from typing import Any, Dict, Optional
 
@@ -47,16 +48,32 @@ def rpc_response(request_id: Any, result: Any = None, error: Any = None) -> Dict
 
 
 def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    if not isinstance(request, dict):
+        return rpc_response(None, error={"code": -32600, "message": "Geçersiz JSON-RPC isteği"})
     request_id = request.get("id")
+    if (
+        "id" in request
+        and request_id is not None
+        and (
+            isinstance(request_id, bool)
+            or not isinstance(request_id, (str, int, float))
+            or (isinstance(request_id, float) and not math.isfinite(request_id))
+        )
+    ):
+        return rpc_response(None, error={"code": -32600, "message": "Geçersiz JSON-RPC istek kimliği"})
+    if request.get("jsonrpc") != "2.0" or not isinstance(request.get("method"), str):
+        return rpc_response(request_id if isinstance(request_id, (str, int, float)) else None,
+                            error={"code": -32600, "message": "Geçersiz JSON-RPC isteği"})
+    if "params" in request and not isinstance(request["params"], dict):
+        return rpc_response(request_id, error={"code": -32602, "message": "params bir nesne olmalı"})
     method = request.get("method")
+    params = request.get("params", {})
 
     if method == "initialize":
         return rpc_response(
             request_id,
             {
-                "protocolVersion": request.get("params", {}).get(
-                    "protocolVersion", "2024-11-05"
-                ),
+                "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": "skillpack-eslestirici", "version": "1.0.0"},
             },
@@ -66,7 +83,6 @@ def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if method == "tools/list":
         return rpc_response(request_id, {"tools": TOOLS})
     if method == "tools/call":
-        params = request.get("params", {})
         name = params.get("name")
         arguments = params.get("arguments", {})
         if name != "eslestir":
@@ -78,6 +94,13 @@ def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             return rpc_response(
                 request_id,
                 error={"code": -32602, "message": "arguments bir nesne olmalı"},
+            )
+        allowed = {"cikti", "girdiler", "uygulama", "kabul", "maks_derinlik", "maks_aday"}
+        unknown = sorted(set(arguments) - allowed)
+        if unknown:
+            return rpc_response(
+                request_id,
+                error={"code": -32602, "message": f"Bilinmeyen parametreler: {', '.join(unknown)}"},
             )
         required = ("cikti", "girdiler", "uygulama")
         missing = [key for key in required if key not in arguments]
@@ -164,14 +187,13 @@ def main() -> int:
         request = None
         try:
             request = json.loads(line)
-            if not isinstance(request, dict):
-                raise ValueError("JSON-RPC isteği nesne olmalı")
-            response = handle_request(request)
         except Exception as exc:
             response = rpc_response(
-                request.get("id") if isinstance(request, dict) else None,
-                error={"code": -32700, "message": f"Geçersiz istek: {exc}"},
+                None,
+                error={"code": -32700, "message": f"Geçersiz JSON: {exc}"},
             )
+        else:
+            response = handle_request(request)
         if response is not None:
             sys.stdout.write(json.dumps(response, ensure_ascii=False) + "\n")
             sys.stdout.flush()
