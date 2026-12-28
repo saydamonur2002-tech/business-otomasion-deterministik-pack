@@ -9,6 +9,7 @@ Kullanım: python3 dogrula.py <sorgu.json> <ornek.json> <durum_klasoru>
 """
 import hashlib, json, os, subprocess, sys, time
 from pathlib import Path
+from yansitma import komutu_coz, yansit, YansitmaHatasi
 
 ESL = Path(os.environ.get("ESL", "/home/user/w/esl/skillpack-eslestirici"))
 DOG = Path(os.environ.get("DOG", "/home/user/w/build/zincir-dogrulayici"))
@@ -47,8 +48,13 @@ class AdimHatasi(Exception):
     pass
 
 
-def paket_calistir(adim, girdi, onbellek, sayac):
-    anahtar = (adim["paket"], json.dumps(girdi, sort_keys=True))
+def paket_calistir(adim, girdi, onbellek, sayac, kurallar=None):
+    t0 = time.monotonic()
+    try:
+        anlam_komutu = komutu_coz(adim, girdi, kurallar)
+    except YansitmaHatasi as h:
+        raise AdimHatasi(str(h)) from h
+    anahtar = (adim["paket"], adim["surum"], adim["cikti_alani"], adim.get("manifest_sha256"), adim.get("archive_sha256"), json.dumps(girdi, sort_keys=True), json.dumps(anlam_komutu["yonerge"], sort_keys=True))
     if anahtar in onbellek:
         return onbellek[anahtar]
     kok = PAKETLER / adim["paket"]
@@ -66,21 +72,26 @@ def paket_calistir(adim, girdi, onbellek, sayac):
         raise AdimHatasi("çağrı: %s" % h)
     if kod != 0 or not cikti.get("ok"):
         raise AdimHatasi("paket hata verdi: %s" % adim["paket"])
-    sonuc = cikti["result"]
+    sonuc = cikti.get("result")
+    if not isinstance(sonuc, dict):
+        raise AdimHatasi("paket sonucu nesne değil")
     if isinstance(sonuc, dict) and sonuc.get("durum") == "bilmiyorum":
         raise AdimHatasi("paket bilmiyorum dedi: %s" % adim["paket"])
     if adim["cikti_alani"] not in sonuc:
         raise AdimHatasi("çıktı alanı yok")
-    onbellek[anahtar] = sonuc[adim["cikti_alani"]]
+    try:
+        onbellek[anahtar] = yansit(anlam_komutu, sonuc, DOG, sure=10.0-(time.monotonic()-t0))
+    except YansitmaHatasi as h:
+        raise AdimHatasi(str(h)) from h
     return onbellek[anahtar]
 
 
-def degerlendir(d, ornek_girdi, onbellek, sayac):
+def degerlendir(d, ornek_girdi, onbellek, sayac, kurallar=None):
     if "baslangic" in d:
         return ornek_girdi[d["baslangic"]]
     a = d["adim"]
-    g = {alan: degerlendir(alt, ornek_girdi, onbellek, sayac) for alan, alt in a["girdiler"].items()}
-    return paket_calistir(a, g, onbellek, sayac)
+    g = {alan: degerlendir(alt, ornek_girdi, onbellek, sayac, kurallar) for alan, alt in a["girdiler"].items()}
+    return paket_calistir(a, g, onbellek, sayac, kurallar)
 
 
 def hafiza_oku(durum):
@@ -114,6 +125,11 @@ def _yalin(d):
 
 def dogrula(sorgu, ornek, durum):
     t0 = time.time()
+    # Ön kural yalnız bu komuttan gelir; eski doğrulayıcı şemasına ek alan gönderilmez.
+    ornek = dict(ornek)
+    kurallar = ornek.pop("on_kurallar", {})
+    if not isinstance(kurallar, dict):
+        raise AdimHatasi("on_kurallar nesne olmalı")
     kod, e = py(ESL, sorgu)
     if kod != 0:
         raise SystemExit("eşleştirici: %s" % e)
@@ -133,7 +149,7 @@ def dogrula(sorgu, ornek, durum):
     for i in sira:
         anahtar = str(i)
         try:
-            deger = degerlendir(adaylar[i]["plan"], ornek["girdi"], onbellek, sayac)
+            deger = degerlendir(adaylar[i]["plan"], ornek["girdi"], onbellek, sayac, kurallar)
             sonuc = {"durum": "cikti", "deger": deger}
         except (AdimHatasi, subprocess.TimeoutExpired) as h:
             sonuc = {"durum": "hata"}
@@ -170,6 +186,9 @@ def dogrula(sorgu, ornek, durum):
         karar = {"tur": "bilmiyorum", "neden": "kurala-uyan-yok", "gecen": []}
     r = {"karar": karar, "sira": [str(i) for i in sira], "hafiza": dokunulan,
          "adaylar": [{"anahtar": str(i), "durum": durumlar[i], "adim_sayisi": a["adim_sayisi"]} for i, a in enumerate(adaylar)]}
+    if gecen is not None:
+        # Yalnız başarıyla tamamlanan komutun nihai çıktısı geri yansır.
+        r["yansitma"] = {"cikti": sorgu["cikti"], "deger": next(s["deger"] for s in sonuclar if s["anahtar"] == gecen)}
     r["_olcum"] = {"sure_sn": round(time.time() - t0, 2), "paket_cagrisi": sayac["paket_cagrisi"],
                    "dogrulayici_cagrisi": sayac["dogrulayici_cagrisi"], "hatalar": hatalar,
                    "hafiza_once": hafiza_once, "sonuclar": sonuclar}
