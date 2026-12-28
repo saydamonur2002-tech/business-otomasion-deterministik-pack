@@ -1,0 +1,66 @@
+name: Deterministik testler
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mini-app:
+    name: Mini app / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit, CLI, MCP and determinism
+        run: |
+          python -m unittest discover -s . -p 'test_*.py' -v
+          python otomasyon_betigi.py --dogrula
+
+  skillpack-contract:
+    name: Eslestirici 1.3.0-b
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest==8.3.5
+      - name: Eslestirici contracts and rules
+        working-directory: teslimatlar/zincir-dogrulayici-6.2.1-b/eslestirici/skillpack-eslestirici-1.3.0-b
+        run: python -m pytest -q tests
+  validator-contract:
+    name: Zincir dogrulayici 6.2.1-b
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DELIVERY: teslimatlar/zincir-dogrulayici-6.2.1-b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest==8.3.5
+      - name: Validate and extract dogrulayici
+        shell: bash
+        run: |
+          ZIP="$DELIVERY/dogrulayici/zincir-dogrulayici-6.2.1-b.zip"
+          echo "5f42fca7e5e8c382fb69c49e1c909df374e65cf93a4236408d560c4111ff0403  $ZIP" | sha256sum -c -
+          python -m zipfile -e "$ZIP" "$RUNNER_TEMP/dogrulayici"
+      - name: Dogrulayici contracts and rules
+        run: |
+          cd "$RUNNER_TEMP/dogrulayici/skillpack-zincir-dogrulayici"
+          python -m pytest -q tests
