@@ -1,0 +1,540 @@
+{
+  "methods": [
+    {
+      "bindings": {
+        "data.05": "validate_reference"
+      },
+      "dependencies": {
+        "data.05": []
+      },
+      "goals": [
+        "data.05"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ]
+      ],
+      "order": [
+        "data.05"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "data.12"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "data.12",
+        "database.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "data.12",
+        "database.03",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12",
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "data.12",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12",
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "database.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "database.03",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.05",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "data.12"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "data.12",
+        "database.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.12",
+        "database.03",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12",
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "data.12": "render_reference_report",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "data.12": [
+          "database.03"
+        ],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "data.12",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "data.12",
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "data.12",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ]
+      },
+      "goals": [
+        "database.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "database.03",
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "economics.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.05": "validate_reference",
+        "database.03": "query_reference_sqlite",
+        "economics.03": "reference_energy_calculation"
+      },
+      "dependencies": {
+        "data.05": [],
+        "database.03": [
+          "data.05"
+        ],
+        "economics.03": [
+          "database.03"
+        ]
+      },
+      "goals": [
+        "economics.03"
+      ],
+      "layers": [
+        [
+          "data.05"
+        ],
+        [
+          "database.03"
+        ],
+        [
+          "economics.03"
+        ]
+      ],
+      "order": [
+        "data.05",
+        "database.03",
+        "economics.03"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "3b344d866522832c9aef01effefdf717f50db0f68b828fba9bb4e16594e44449"
+}

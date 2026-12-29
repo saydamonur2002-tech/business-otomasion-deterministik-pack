@@ -12,7 +12,7 @@ Bu proje genel amaçlı bir yapay zekâ değil, kapsamı önceden belirlenmiş a
 - Amaç tek bir modele mümkün olan en fazla işi yüklemek değil, her işi uygun ve dar kapsamlı otomasyona vermektir.
 - Aynı koşullarda aynı girdinin aynı sonucu üretmesi, sonuçların doğrulanabilir olması ve belirsiz sonuçların kesinmiş gibi sunulmaması esastır.
 
-Sistem LLM değildir ve çalışması için dil modeli gerektirmez. Genel amaçlı karar verme, öğrenme veya bağımsız biçimde görev kapsamını genişletme iddiası taşımaz.
+Sistem LLM değildir ve çalışması için dil modeli gerektirmez. Genel amaçlı karar verme veya bağımsız biçimde görev kapsamını genişletme iddiası taşımaz; ANTİ-JEPA yalnız önceden tanımlı yöntemleri maruziyetle sınar.
 
 ## Uygulama alanı
 
@@ -22,24 +22,26 @@ Her kullanım alanı kendi iş kurallarına göre özelleştirilir. Veritabanı 
 
 ## Kullanım
 
-Yerel otomasyon modülü:
+Yeni normal işlem yolu (bulut otomasyonu pilotu):
 
-```bash
-python3 eslestirici_mini_app.py
+```text
+Görev tanımı → Workflow + ANTİ-JEPA yöntem hafızası
+    → V1: nedensel parçalama → V2: bağımlılık sırası / eş zamanlı katmanlar
+    → mevcut otomasyon betikleri ve koordinatör
+    → V3: sıralı birleşim çıktısı
 ```
 
-Yerel doğrulama ve test:
+Veri olmadan sadece otomasyon tanımı (işlem yapılmaz):
 
 ```bash
 python3 otomasyon_betigi.py --dogrula
-python3 -m unittest -v
-```
-
-MCP üzerinden kullanım:
-
-```bash
+echo '{"task_ids":["data.12","economics.03"]}' | python3 otomasyon_betigi.py --stdin
 python3 mcp_server.py
 ```
+
+`reference` girdisi ayrıca verilirse yalnız tanımlı 4 pilot iş çalışır. ANTİ-JEPA yöntemi sentetik mikro örneklerle sınar; hafızaya yalnız yöntem tanımı girer. Ödül, ceza, dil kümesi, aday arama ve zincir-doğrulayıcı çağrısı yeni yolda yoktur. Mevcut 36 grup / 106 görevden 102'si yürütücüsüzdür; çalıştırılmaz.
+
+Eski 6.2.1-b teslimi ve eşleştirici, karşılaştırma/arşiv için korunur. Eski mini-app yolu yalnız açık `--legacy` ile otomasyon CLI/MCP üzerinden seçilebilir. Yeni işletim ve ölçüm detayları: [Workflow testi ve ölçüm](cloud_automation/WORKFLOW.md).
 
 Bu README, kullanım kapsamını ve ölçülen sonuçları açıklar; ayrıntılı iç mekanizma ve özel tasarım kuralları kapsam dışındadır.
 
