@@ -31,7 +31,7 @@ ek primin uygulanıp uygulanmayacağını belirler.
 
 | Tasarımın yıllık verimlilik artışı | Sanatçı payı | Ek prim | Toplam |
 | --- | ---: | ---: | ---: |
-| %60 veya daha düşük | K × %5 | 0 | K × %5 |
+| %60 veya daha düşük | K × %5 | K× %5 | K × %5 |
 | %60'ın üzerinde | K × %5 | K × %5 | K × %10 |
 
 Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim yoktur.
