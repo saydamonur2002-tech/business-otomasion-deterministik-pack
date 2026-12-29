@@ -49,6 +49,7 @@ def route(task_id, tasks):
     # Only operations whose precise pilot contract is implemented are bound.
     routes={'data.05':'validate_reference', 'database.03':'query_reference_sqlite',
             'data.12':'render_reference_report', 'economics.03':'reference_energy_calculation'}
+    routes.update(getattr(tasks, 'bindings', {}))
     return {'task_id':task_id,'group_id':tasks[task_id], 'status':'PILOT_BINDING' if task_id in routes else 'BLOCKED_NO_EXECUTOR',
             'binding':routes.get(task_id), 'executed':False}
 
@@ -58,6 +59,8 @@ def dispatch(task_id, tasks, reference, rows=None):
     info=route(task_id,tasks)
     if info['status']!='PILOT_BINDING':
         return info
+    if task_id in getattr(tasks, 'bindings', {}):
+        return dict(info, executed=True, result=tasks.perform(task_id, reference))
     if task_id=='data.05':
         result=validate(reference)
     elif task_id=='database.03':
