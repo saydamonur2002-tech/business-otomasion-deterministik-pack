@@ -4,6 +4,16 @@
 
 Bu proje genel amaçlı bir yapay zekâ değil, kapsamı önceden belirlenmiş aplikasyon işlerini otomatikleştirmek için tasarlanmış modüler bir otomasyon sistemidir.
 
+## Lisanslar ve telif hakları
+
+| Kullanım | Geçerli koşullar |
+| --- | --- |
+| Depo sahibine ait yazılım, betikler ve kod örnekleri | [MIT lisansı](LICENSE) ticari kullanıma da izin verir. |
+| Açıkça işaretli özgün çizimler, şemalar ve tasarım anlatımları | [Sanatçı ve eser sahibi atfı](ARTIST-LICENSE.md) ve [CC BY-NC 4.0 tasarım lisansı](DESIGN-LICENSE.md) |
+| Korunan tasarımın izin gerektiren ticari kullanımı | [Yazılı izin ve telif bedeli](COMMERCIAL-LICENSE.md) |
+
+Üçüncü taraflar ve arşiv teslimleri için ilgili dosyaların kendi lisanslarını kontrol edin.
+
 ## Amaç ve kapsam
 
 - Her paket, yalnızca kendisine tanımlanan işi gerçekleştirir.
