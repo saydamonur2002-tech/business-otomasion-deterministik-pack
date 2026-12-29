@@ -1,0 +1,250 @@
+{
+  "test_date": "2026-12-29",
+  "scope": "Exact 56-file integration tree before default-branch merge; license files and legacy archives verified by Git blob hashes.",
+  "source_integration_commit": "ae07fe64ade3ec94c58e40678a960afbfa1151ee",
+  "default_branch_before_merge": "4a855884eb95f25730c987614e702e4f6773957d",
+  "catalog": {
+    "registered": 106,
+    "executable": 4,
+    "blocked_without_executor": 102
+  },
+  "regression": {
+    "unittest_discovery_passed": 41,
+    "failed": 0,
+    "explicit_legacy_cli_exit": 0,
+    "new_cli_repeat_equal": true,
+    "archived_package_pytest": "NOT_RUN; pytest not installed; archived files unchanged and verified"
+  },
+  "anti_jepa": {
+    "correct": 360,
+    "external_data_reads": 0,
+    "held_out_inputs": 120,
+    "output_accuracy_percent": 100,
+    "parts_executed": 1080,
+    "peak_rss_bytes_linux": 17039360,
+    "process_cpu_ns": 210816114,
+    "reward_or_penalty": false,
+    "training_inputs": 240,
+    "verified_methods": 15,
+    "wall_ns": 228857664
+  },
+  "memory_reproduction_byte_exact": true,
+  "benchmark": {
+    "modes": "old: direct existing coordinator.data_pipeline; serial: new memory with sequential execution; entry: new normal CLI function with parallel ready layer",
+    "local_only": true,
+    "unique_synthetic_references_per_round": 1000,
+    "rounds_per_mode": 3,
+    "summary": {
+      "old": {
+        "jobs": 3000,
+        "correct": 3000,
+        "median_run_mean_wall_us": 458.2,
+        "median_run_mean_cpu_us": 455.555,
+        "peak_rss_bytes": 17170432
+      },
+      "serial": {
+        "jobs": 3000,
+        "correct": 3000,
+        "median_run_mean_wall_us": 549.484,
+        "median_run_mean_cpu_us": 544.615,
+        "peak_rss_bytes": 17170432
+      },
+      "entry": {
+        "jobs": 3000,
+        "correct": 3000,
+        "median_run_mean_wall_us": 1539.555,
+        "median_run_mean_cpu_us": 1015.801,
+        "peak_rss_bytes": 17170432
+      }
+    },
+    "individual_runs": [
+      {
+        "correct": 1000,
+        "cpu_mean_us": 257.925,
+        "external_data_reads": 0,
+        "initialization_ns": 763,
+        "jobs": 1000,
+        "mode": "old",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 257924715,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 258.981,
+        "wall_median_us": 221.285,
+        "wall_ns": 258980810,
+        "wall_p95_us": 446.822
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 549.285,
+        "external_data_reads": 0,
+        "initialization_ns": 2147506,
+        "jobs": 1000,
+        "mode": "serial",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 549285151,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 551.33,
+        "wall_median_us": 316.766,
+        "wall_ns": 551329603,
+        "wall_p95_us": 1772.775
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 897.042,
+        "external_data_reads": 0,
+        "initialization_ns": 2312197,
+        "jobs": 1000,
+        "mode": "entry",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17039360,
+        "process_cpu_ns": 897041814,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 1321.868,
+        "wall_median_us": 1007.083,
+        "wall_ns": 1321868277,
+        "wall_p95_us": 2935.904
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 504.811,
+        "external_data_reads": 0,
+        "initialization_ns": 860,
+        "jobs": 1000,
+        "mode": "old",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 504810697,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 507.653,
+        "wall_median_us": 256.288,
+        "wall_ns": 507652715,
+        "wall_p95_us": 1767.728
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 539.544,
+        "external_data_reads": 0,
+        "initialization_ns": 1737796,
+        "jobs": 1000,
+        "mode": "serial",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 539543986,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 549.484,
+        "wall_median_us": 298.027,
+        "wall_ns": 549483943,
+        "wall_p95_us": 1880.005
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 1015.801,
+        "external_data_reads": 0,
+        "initialization_ns": 3390285,
+        "jobs": 1000,
+        "mode": "entry",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 1015801013,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 1539.555,
+        "wall_median_us": 1230.831,
+        "wall_ns": 1539554762,
+        "wall_p95_us": 3399.44
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 455.555,
+        "external_data_reads": 0,
+        "initialization_ns": 768,
+        "jobs": 1000,
+        "mode": "old",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 455554804,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 458.2,
+        "wall_median_us": 263.962,
+        "wall_ns": 458200486,
+        "wall_p95_us": 1557.671
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 544.615,
+        "external_data_reads": 0,
+        "initialization_ns": 2225717,
+        "jobs": 1000,
+        "mode": "serial",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 17170432,
+        "process_cpu_ns": 544615274,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 546.565,
+        "wall_median_us": 311.966,
+        "wall_ns": 546565296,
+        "wall_p95_us": 2078.516
+      },
+      {
+        "correct": 1000,
+        "cpu_mean_us": 1274.193,
+        "external_data_reads": 0,
+        "initialization_ns": 4019949,
+        "jobs": 1000,
+        "mode": "entry",
+        "parts_executed": 4000,
+        "peak_rss_bytes_linux": 16908288,
+        "process_cpu_ns": 1274193494,
+        "python": "3.12.16",
+        "system": "Linux",
+        "wall_mean_us": 1631.291,
+        "wall_median_us": 1293.559,
+        "wall_ns": 1631291216,
+        "wall_p95_us": 3800.159
+      }
+    ]
+  },
+  "preservation": [
+    {
+      "path": "cloud_automation/coordinator.py",
+      "unchanged": true
+    },
+    {
+      "path": "cloud_automation/data_automation.py",
+      "unchanged": true
+    },
+    {
+      "path": "cloud_automation/capacity.py",
+      "unchanged": true
+    },
+    {
+      "path": "cloud_automation/standard_adapter.py",
+      "unchanged": true
+    },
+    {
+      "path": "catalogs/cloud-automation-triplets.json",
+      "unchanged": true
+    },
+    {
+      "path": "eslestirici_mini_app.py",
+      "unchanged": true
+    },
+    {
+      "path": "zincir-dogrulayici-6_2_1-b-teslim.zip",
+      "unchanged": true
+    },
+    {
+      "path": "teslimatlar/zincir-dogrulayici-6.2.1-b/yurutucu/dogrula.py",
+      "unchanged": true
+    }
+  ]
+}

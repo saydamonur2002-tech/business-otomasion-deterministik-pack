@@ -100,7 +100,7 @@ class CLITests(unittest.TestCase):
     def test_automation_file_and_stdout_agree(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / "nested" / "result.json"
-            r = process("otomasyon_betigi.py", "--stdin", "--dogrula", "--cikti-dosyasi",
+            r = process("otomasyon_betigi.py", "--legacy", "--stdin", "--dogrula", "--cikti-dosyasi",
                         str(target), data=json.dumps(request()))
             self.assertEqual(r.returncode, 0, r.stderr)
             result = json.loads(r.stdout)
@@ -109,14 +109,14 @@ class CLITests(unittest.TestCase):
             self.assertFalse(result["dogrulama"]["kesildi"])
 
     def test_automation_rejects_incomplete_search(self):
-        r = process("otomasyon_betigi.py", "--stdin", "--dogrula", data=json.dumps(request(maks_aday=1)))
+        r = process("otomasyon_betigi.py", "--legacy", "--stdin", "--dogrula", data=json.dumps(request(maks_aday=1)))
         self.assertEqual(r.returncode, 1)
         result = json.loads(r.stdout)
         self.assertFalse(result["ok"])
         self.assertTrue(result["dogrulama"]["kesildi"])
 
     def test_automation_bad_json(self):
-        r = process("otomasyon_betigi.py", "--stdin", data="{")
+        r = process("otomasyon_betigi.py", "--legacy", "--stdin", data="{")
         self.assertEqual(r.returncode, 2)
         self.assertFalse(json.loads(r.stdout)["ok"])
 
@@ -139,7 +139,7 @@ class MCPStdioTests(unittest.TestCase):
             rpc("unknown", 7),
         ]
         data = "\n".join(json.dumps(m) for m in messages) + "\n{\n"
-        r = process("mcp_server.py", data=data)
+        r = process("mcp_server.py", "--legacy", data=data)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stderr, "")
         responses = [json.loads(line) for line in r.stdout.splitlines()]

@@ -1,0 +1,1287 @@
+{
+  "benchmark_curve": [
+    {
+      "actual_pct_tenths": 0,
+      "joules_per_60s": 7740,
+      "joules_per_ssj_op": null,
+      "percent_of_measured_max_power": "28.4141",
+      "percent_of_measured_max_throughput": "0.0000",
+      "power_w": 129,
+      "ssj_ops_s": 0,
+      "target_pct": 0
+    },
+    {
+      "actual_pct_tenths": 100,
+      "joules_per_60s": 8460,
+      "joules_per_ssj_op": "0.000128374",
+      "percent_of_measured_max_power": "31.0573",
+      "percent_of_measured_max_throughput": "9.9994",
+      "power_w": 141,
+      "ssj_ops_s": 1098349,
+      "target_pct": 10
+    },
+    {
+      "actual_pct_tenths": 200,
+      "joules_per_60s": 9480,
+      "joules_per_ssj_op": "0.000071766",
+      "percent_of_measured_max_power": "34.8018",
+      "percent_of_measured_max_throughput": "20.0432",
+      "power_w": 158,
+      "ssj_ops_s": 2201585,
+      "target_pct": 20
+    },
+    {
+      "actual_pct_tenths": 300,
+      "joules_per_60s": 10620,
+      "joules_per_ssj_op": "0.000053635",
+      "percent_of_measured_max_power": "38.9868",
+      "percent_of_measured_max_throughput": "30.0438",
+      "power_w": 177,
+      "ssj_ops_s": 3300064,
+      "target_pct": 30
+    },
+    {
+      "actual_pct_tenths": 400,
+      "joules_per_60s": 11940,
+      "joules_per_ssj_op": "0.000045177",
+      "percent_of_measured_max_power": "43.8326",
+      "percent_of_measured_max_throughput": "40.1020",
+      "power_w": 199,
+      "ssj_ops_s": 4404871,
+      "target_pct": 40
+    },
+    {
+      "actual_pct_tenths": 501,
+      "joules_per_60s": 13680,
+      "joules_per_ssj_op": "0.000041391",
+      "percent_of_measured_max_power": "50.2203",
+      "percent_of_measured_max_throughput": "50.1488",
+      "power_w": 228,
+      "ssj_ops_s": 5508437,
+      "target_pct": 50
+    },
+    {
+      "actual_pct_tenths": 599,
+      "joules_per_60s": 15720,
+      "joules_per_ssj_op": "0.000039718",
+      "percent_of_measured_max_power": "57.7093",
+      "percent_of_measured_max_throughput": "60.0552",
+      "power_w": 262,
+      "ssj_ops_s": 6596570,
+      "target_pct": 60
+    },
+    {
+      "actual_pct_tenths": 700,
+      "joules_per_60s": 18180,
+      "joules_per_ssj_op": "0.000039339",
+      "percent_of_measured_max_power": "66.7401",
+      "percent_of_measured_max_throughput": "70.1214",
+      "power_w": 303,
+      "ssj_ops_s": 7702255,
+      "target_pct": 70
+    },
+    {
+      "actual_pct_tenths": 799,
+      "joules_per_60s": 21480,
+      "joules_per_ssj_op": "0.000040698",
+      "percent_of_measured_max_power": "78.8546",
+      "percent_of_measured_max_throughput": "80.0839",
+      "power_w": 358,
+      "ssj_ops_s": 8796557,
+      "target_pct": 80
+    },
+    {
+      "actual_pct_tenths": 899,
+      "joules_per_60s": 24840,
+      "joules_per_ssj_op": "0.000041830",
+      "percent_of_measured_max_power": "91.1894",
+      "percent_of_measured_max_throughput": "90.1032",
+      "power_w": 414,
+      "ssj_ops_s": 9897102,
+      "target_pct": 90
+    },
+    {
+      "actual_pct_tenths": 998,
+      "joules_per_60s": 27240,
+      "joules_per_ssj_op": "0.000041332",
+      "percent_of_measured_max_power": "100.0000",
+      "percent_of_measured_max_throughput": "100.0000",
+      "power_w": 454,
+      "ssj_ops_s": 10984179,
+      "target_pct": 100
+    }
+  ],
+  "catalog": {
+    "groups": 36,
+    "pilot_bindings": 4,
+    "routing": [
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G01",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G01",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G02",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G02",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G01",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G03",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G03",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G02",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G03",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "compute.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G31",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G31",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G31",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G32",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G32",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G32",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G34",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "continuity.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G22",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G22",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G23",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G23",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.04"
+      },
+      {
+        "binding": "validate_reference",
+        "executed": false,
+        "group_id": "CLOUD-G24",
+        "status": "PILOT_BINDING",
+        "task_id": "data.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G24",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G25",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G24",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G25",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G22",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G23",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "data.11"
+      },
+      {
+        "binding": "render_reference_report",
+        "executed": false,
+        "group_id": "CLOUD-G25",
+        "status": "PILOT_BINDING",
+        "task_id": "data.12"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G07",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G08",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.02"
+      },
+      {
+        "binding": "query_reference_sqlite",
+        "executed": false,
+        "group_id": "CLOUD-G08",
+        "status": "PILOT_BINDING",
+        "task_id": "database.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G08",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G09",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G07",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G09",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G09",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G07",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "database.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G16",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G16",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G16",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G17",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G17",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G17",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G18",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G18",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G18",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G33",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G33",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "deployment.11"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G29",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G29",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.02"
+      },
+      {
+        "binding": "reference_energy_calculation",
+        "executed": false,
+        "group_id": "CLOUD-G29",
+        "status": "PILOT_BINDING",
+        "task_id": "economics.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G30",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G30",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G30",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G36",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G36",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "economics.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G26",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G26",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G27",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G26",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G27",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G27",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G28",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G28",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G28",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G35",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G35",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "integration.11"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G19",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G19",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G19",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G20",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G20",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G21",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G21",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G21",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G20",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G34",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "monitoring.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G10",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G10",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G10",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G11",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G11",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G12",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G12",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G12",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G11",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G34",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "network.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G13",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G13",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G13",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G15",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G14",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G14",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G14",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G33",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G15",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.09"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G15",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "security.10"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G05",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.01"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G04",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.02"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G04",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.03"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G04",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.04"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G05",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.05"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G05",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.06"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G06",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.07"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G06",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.08"
+      },
+      {
+        "binding": null,
+        "executed": false,
+        "group_id": "CLOUD-G06",
+        "status": "BLOCKED_NO_EXECUTOR",
+        "task_id": "storage.09"
+      }
+    ],
+    "unimplemented": 102,
+    "unique_tasks": 106
+  },
+  "conditional_nominal_resource_ratio": {
+    "capacity": {
+      "cpu_core_ms_s": 72000,
+      "disk_bytes": 960000000000,
+      "memory_bytes": 256000000000,
+      "network_mbit_s": 10000
+    },
+    "decision": "UNKNOWN",
+    "missing": [
+      "network_mbit_s",
+      "disk_bytes"
+    ],
+    "over_nominal": [],
+    "percent_of_nominal_capacity": {
+      "cpu_core_ms_s": "1.3889",
+      "disk_bytes": null,
+      "memory_bytes": "0.0065",
+      "network_mbit_s": null
+    },
+    "production_authorization": false
+  },
+  "live_cloud_actions": 0,
+  "local_data_pipeline": {
+    "correct_loops": 10000,
+    "data_rows_per_loop": 11,
+    "local_cpu_ms_per_pipeline": "0.440244",
+    "local_measurement_only": true,
+    "local_median_wall_ms": "0.240555",
+    "local_p95_wall_ms": "1.499495",
+    "local_pipeline_runs_per_s": "2269.489",
+    "local_process_peak_rss_bytes": 16515072,
+    "loops": 10000,
+    "total_process_cpu_ns": 4402444673,
+    "total_wall_ns": 4406277406
+  },
+  "private_621_standard": {
+    "required_sha256": "5f5868e84664822a3af479451580cb88b0f79cab278dae9313355a9c7515a6e8",
+    "status": "BLOCKED_MISSING_EXACT_PACKAGE"
+  },
+  "production_tested": false,
+  "public_B_validation": {
+    "actual_python": "Python 3.13.5",
+    "cases": [
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 434296006,
+        "expected_J": 7740,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 0
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 308536426,
+        "expected_J": 8460,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 10
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 315097489,
+        "expected_J": 9480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 20
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 325496759,
+        "expected_J": 10620,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 30
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 436496544,
+        "expected_J": 11940,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 40
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 288200051,
+        "expected_J": 13680,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 50
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 469980277,
+        "expected_J": 15720,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 60
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 315251981,
+        "expected_J": 18180,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 70
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 353015538,
+        "expected_J": 21480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 80
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 333699845,
+        "expected_J": 24840,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 90
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 343180762,
+        "expected_J": 27240,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 1,
+        "target_pct": 100
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 419035763,
+        "expected_J": 7740,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 0
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 364366574,
+        "expected_J": 8460,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 10
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 307864795,
+        "expected_J": 9480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 20
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 408095935,
+        "expected_J": 10620,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 30
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 362323728,
+        "expected_J": 11940,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 40
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 335151311,
+        "expected_J": 13680,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 50
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 348554169,
+        "expected_J": 15720,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 60
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 294685002,
+        "expected_J": 18180,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 70
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 357026940,
+        "expected_J": 21480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 80
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 395409773,
+        "expected_J": 24840,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 90
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 424183663,
+        "expected_J": 27240,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 2,
+        "target_pct": 100
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 264986499,
+        "expected_J": 7740,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 0
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 475726207,
+        "expected_J": 8460,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 10
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 299444146,
+        "expected_J": 9480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 20
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 415994500,
+        "expected_J": 10620,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 30
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 318583806,
+        "expected_J": 11940,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 40
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 468202657,
+        "expected_J": 13680,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 50
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 347506876,
+        "expected_J": 15720,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 60
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 440964489,
+        "expected_J": 18180,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 70
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 331180211,
+        "expected_J": 21480,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 80
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 343435770,
+        "expected_J": 24840,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 90
+      },
+      {
+        "actual_decision": "dogrulandi",
+        "elapsed_ns": 361247286,
+        "expected_J": 27240,
+        "negative_oracle": false,
+        "pass": true,
+        "reason": null,
+        "repeat": 3,
+        "target_pct": 100
+      },
+      {
+        "actual_decision": "bilmiyorum",
+        "elapsed_ns": 327815369,
+        "expected_J": 27241,
+        "negative_oracle": true,
+        "pass": true,
+        "reason": "kurala-uyan-yok",
+        "repeat": 1,
+        "target_pct": 100
+      }
+    ],
+    "declared_python": "3.13.18",
+    "integrity_files": 37,
+    "manifest_mismatches": [
+      {
+        "actual": "89188afb99e34f033b5b73749129af6852db0531bd0e79e12c79d4b48426ef6b",
+        "expected": "60bcefb5ec913807cabc27cdaa20396526fec6f901d6f7b9ba58c3cecd3eb22a",
+        "package": "skillpack-eslestirici-1.3.0-b",
+        "path": "assets/arsiv.jsonl"
+      }
+    ],
+    "matcher_version": "1.3.0-b",
+    "private_memory_touched": false,
+    "production_admission": false,
+    "public_delivery_archive_sha256": "cad38653bd3881e4ac0d669b8476e9633ed10b953922a2a85b6d2a8842e35b43",
+    "public_energy_package_status": "EXPERIMENTAL_NOT_RELEASE_READY",
+    "source_unchanged": true,
+    "status": "DIAGNOSTIC_PASS_MANIFEST_MISMATCH",
+    "validator_version": "6.2.1-b",
+    "variant": "PUBLIC_B_DELIVERY_NOT_PRIVATE_STANDARD"
+  },
+  "reference": {
+    "publication_date": "2026-05-12",
+    "server": {
+      "benchmark": "SPECpower_ssj2008",
+      "cpu": "Intel Xeon 6776P-B",
+      "disk_reported_gb": 960,
+      "hardware_threads": 144,
+      "memory_reported_gb": 256,
+      "model": "Dell PowerEdge XR8720t",
+      "network_reported_mbit_s": 10000,
+      "nodes": 1,
+      "os": "Red Hat Enterprise Linux 10.0",
+      "overall_ssj_ops_per_watt": 21433,
+      "physical_cores": 72
+    },
+    "source": "https://spec.org/power_ssj2008/results/res2026q2/power_ssj2008-20260409-01569.html",
+    "source_snapshot_sha256": "4d30be11d3f465a894f3e22a03908e6c891a89704b05a7ea91fa3fc912e2ebf5",
+    "test_date": "2026-04-09"
+  }
+}

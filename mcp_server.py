@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""MCP stdio sunucusu: eslestirici_mini_app'i MCP aracina baglar."""
+"""MCP stdio: görev kimliğiyle otomasyon; --legacy ayrı regresyon yolu."""
 
+import argparse
 import json
 import math
 import sys
 from typing import Any, Dict, Optional
 
-from eslestirici_mini_app import GirdiHatasi, eslestir
+from otomasyon_betigi import calistir
 
 
-TOOLS = [
+LEGACY_TOOLS = [
     {
         "name": "eslestir",
         "description": "Deterministik Skillpack otomasyon adaylari uretir.",
@@ -38,6 +39,21 @@ TOOLS = [
 ]
 
 
+TOOLS = [{
+    "name": "otomasyon",
+    "description": "Tanımlı görev yöntemi; reference varsa çalıştırır, yoksa sadece otomasyon tanımını döndürür.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "task_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": True},
+            "reference": {"type": "object"},
+        },
+        "required": ["task_ids"],
+        "additionalProperties": False,
+    },
+}]
+
+
 def rpc_response(request_id: Any, result: Any = None, error: Any = None) -> Dict[str, Any]:
     response: Dict[str, Any] = {"jsonrpc": "2.0", "id": request_id}
     if error is not None:
@@ -47,7 +63,7 @@ def rpc_response(request_id: Any, result: Any = None, error: Any = None) -> Dict
     return response
 
 
-def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def handle_request(request: Dict[str, Any], legacy=False) -> Optional[Dict[str, Any]]:
     if not isinstance(request, dict):
         return rpc_response(None, error={"code": -32600, "message": "Geçersiz JSON-RPC isteği"})
     request_id = request.get("id")
@@ -75,16 +91,26 @@ def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             {
                 "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "skillpack-eslestirici", "version": "1.0.0"},
+                "serverInfo": {"name": "skillpack-eslestirici" if legacy else "skillpack-otomasyon", "version": "1.0.0"},
             },
         )
     if method == "notifications/initialized":
         return None
     if method == "tools/list":
-        return rpc_response(request_id, {"tools": TOOLS})
+        return rpc_response(request_id, {"tools": LEGACY_TOOLS if legacy else TOOLS})
     if method == "tools/call":
         name = params.get("name")
         arguments = params.get("arguments", {})
+        if not legacy:
+            if name != "otomasyon":
+                return rpc_response(request_id, error={"code": -32602, "message": f"Bilinmeyen araç: {name}"})
+            try:
+                result = calistir(arguments)
+            except Exception as exc:
+                result = {"ok": False, "error": str(exc)}
+            return rpc_response(request_id, {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, sort_keys=True)}],
+                                             "isError": not result["ok"]})
+        from eslestirici_mini_app import GirdiHatasi, eslestir
         if name != "eslestir":
             return rpc_response(
                 request_id,
@@ -180,6 +206,9 @@ def handle_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy", action="store_true")
+    args = parser.parse_args()
     for line in sys.stdin:
         line = line.strip()
         if not line:
@@ -193,7 +222,7 @@ def main() -> int:
                 error={"code": -32700, "message": f"Geçersiz JSON: {exc}"},
             )
         else:
-            response = handle_request(request)
+            response = handle_request(request, legacy=args.legacy)
         if response is not None:
             sys.stdout.write(json.dumps(response, ensure_ascii=False) + "\n")
             sys.stdout.flush()
