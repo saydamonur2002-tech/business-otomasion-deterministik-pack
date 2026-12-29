@@ -1,8 +1,7 @@
 # Ticari kullanım ve telif bedeli
 
 ## Yazılım
-
-[MIT lisansı](LICENSE) kapsamındaki kodu, lisans bildirimlerini koruyarak
+GNU GPL V3 kapsamındaki kodu, lisans bildirimlerini koruyarak
 ticari ürünlerde kullanabilirsiniz. Bu kullanım için tasarım telifi ödenmez.
 
 ## Özgün tasarım eserleri
@@ -29,3 +28,9 @@ telif borcu oluşturmaz.
 
 Mevcut lisanslar, kanuni istisnalar, soyut yöntemlerin bağımsız uygulanması,
 üçüncü taraf hakları ve arşiv teslimlerine ilişkin koşullar saklıdır.
+
+ÜRÜNÜN BEDELİ
+
+sivil kullanımda serbesttir.bu sanatçı beyanıdır.ticari ve KURUMSAL kullanımda yüzde 5 eser payı /ticari bedel alınır.
+yüzde 60 verimlilik kosulunu aştıgında ek yüzde 5 prim alınır.
+prim ve ek ücret ve anlık getirdiği degerlenme oranında hisse olarak alınabilir.
