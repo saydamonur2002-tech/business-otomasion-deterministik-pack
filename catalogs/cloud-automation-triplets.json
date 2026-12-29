@@ -1,0 +1,980 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Bulut servisleri — dar kapsamlı otomasyon görev kataloğu",
+  "date": "2026-12-29",
+  "status": "catalog_only",
+  "scope": "Sağlayıcıdan bağımsız görev sınıflandırması; çalıştırılabilir modül, zincir veya canlı bulut entegrasyonu değildir.",
+  "rules": [
+    "Her grup tam üç görev girdisinden oluşur.",
+    "primary görevin tek bir kanonik yerleşimidir; reference aynı göreve işaret eder ve yeni paket sayılmaz.",
+    "Gruplar işlevsel kümelerdir; sıralı yürütme, bağımlılık ya da zorunlu birlikte çalışma anlamına gelmez.",
+    "Üretim otomasyonu ancak girdi/çıktı sözleşmesi, yetki ve hata durumları tanımlandıktan sonra oluşturulur. Gerçek dış sistem etkisi taşıyan işlemler uygun yetki ve doğrulama olmadan yürütülmez.",
+    "Mevcut mimari, koordinatör, kaynak kodu ve paket davranışı değiştirilmez."
+  ],
+  "counts": {
+    "domains": 11,
+    "unique_tasks": 106,
+    "groups": 36,
+    "member_slots": 108,
+    "shared_references": 2
+  },
+  "domains": [
+    {
+      "domain_id": "compute",
+      "name": "Hesaplama",
+      "unique_task_count": 9
+    },
+    {
+      "domain_id": "storage",
+      "name": "Depolama",
+      "unique_task_count": 9
+    },
+    {
+      "domain_id": "database",
+      "name": "Veritabanı",
+      "unique_task_count": 9
+    },
+    {
+      "domain_id": "network",
+      "name": "Ağ",
+      "unique_task_count": 10
+    },
+    {
+      "domain_id": "security",
+      "name": "Kimlik ve güvenlik",
+      "unique_task_count": 10
+    },
+    {
+      "domain_id": "deployment",
+      "name": "Yazılım dağıtımı",
+      "unique_task_count": 11
+    },
+    {
+      "domain_id": "monitoring",
+      "name": "İzleme ve denetim",
+      "unique_task_count": 10
+    },
+    {
+      "domain_id": "data",
+      "name": "Veri işleme",
+      "unique_task_count": 12
+    },
+    {
+      "domain_id": "integration",
+      "name": "Entegrasyon ve orkestrasyon",
+      "unique_task_count": 11
+    },
+    {
+      "domain_id": "economics",
+      "name": "Ekonomik kaynak yönetimi",
+      "unique_task_count": 8
+    },
+    {
+      "domain_id": "continuity",
+      "name": "Sistem sürekliliği",
+      "unique_task_count": 7
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "CLOUD-G01",
+      "name": "Çalıştırma ortamı",
+      "domain_id": "compute",
+      "members": [
+        {
+          "task_id": "compute.01",
+          "domain_id": "compute",
+          "task": "Sanal makine oluşturma, başlatma, durdurma ve silme",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.02",
+          "domain_id": "compute",
+          "task": "Konteyner oluşturma ve çalıştırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.05",
+          "domain_id": "compute",
+          "task": "Sunucusuz fonksiyon çalıştırma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G02",
+      "name": "İşlem kaynağı",
+      "domain_id": "compute",
+      "members": [
+        {
+          "task_id": "compute.03",
+          "domain_id": "compute",
+          "task": "İşlemci ve RAM tahsisi",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.04",
+          "domain_id": "compute",
+          "task": "GPU tahsisi",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.08",
+          "domain_id": "compute",
+          "task": "Kaynak ölçeklendirme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G03",
+      "name": "İş yükü yürütme",
+      "domain_id": "compute",
+      "members": [
+        {
+          "task_id": "compute.06",
+          "domain_id": "compute",
+          "task": "Toplu işlem yürütme",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.07",
+          "domain_id": "compute",
+          "task": "Paralel işlem yürütme",
+          "role": "primary"
+        },
+        {
+          "task_id": "compute.09",
+          "domain_id": "compute",
+          "task": "İşlem zamanlama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G04",
+      "name": "Depolama türleri",
+      "domain_id": "storage",
+      "members": [
+        {
+          "task_id": "storage.02",
+          "domain_id": "storage",
+          "task": "Nesne depolama",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.03",
+          "domain_id": "storage",
+          "task": "Blok depolama",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.04",
+          "domain_id": "storage",
+          "task": "Dosya sistemi yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G05",
+      "name": "Dosya yaşam döngüsü",
+      "domain_id": "storage",
+      "members": [
+        {
+          "task_id": "storage.01",
+          "domain_id": "storage",
+          "task": "Dosya yükleme, indirme, kopyalama ve silme",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.05",
+          "domain_id": "storage",
+          "task": "Dosya sürümleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.06",
+          "domain_id": "storage",
+          "task": "Arşivleme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G06",
+      "name": "Depolama kurtarma ve kapasite",
+      "domain_id": "storage",
+      "members": [
+        {
+          "task_id": "storage.07",
+          "domain_id": "storage",
+          "task": "Yedekleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.08",
+          "domain_id": "storage",
+          "task": "Veri geri yükleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "storage.09",
+          "domain_id": "storage",
+          "task": "Depolama kapasitesi yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G07",
+      "name": "Veritabanı yaşam döngüsü",
+      "domain_id": "database",
+      "members": [
+        {
+          "task_id": "database.01",
+          "domain_id": "database",
+          "task": "Veritabanı oluşturma",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.06",
+          "domain_id": "database",
+          "task": "Veri taşıma",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.09",
+          "domain_id": "database",
+          "task": "Şema yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G08",
+      "name": "Veri sorgusu ve kayıt işlemi",
+      "domain_id": "database",
+      "members": [
+        {
+          "task_id": "database.02",
+          "domain_id": "database",
+          "task": "Kayıt ekleme, okuma, güncelleme ve silme",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.03",
+          "domain_id": "database",
+          "task": "Sorgu çalıştırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.04",
+          "domain_id": "database",
+          "task": "İndeks oluşturma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G09",
+      "name": "Veritabanı sürekliliği ve erişim performansı",
+      "domain_id": "database",
+      "members": [
+        {
+          "task_id": "database.05",
+          "domain_id": "database",
+          "task": "Veri çoğaltma",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.07",
+          "domain_id": "database",
+          "task": "Veritabanı yedekleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "database.08",
+          "domain_id": "database",
+          "task": "Önbellek yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G10",
+      "name": "Ağ adresleme",
+      "domain_id": "network",
+      "members": [
+        {
+          "task_id": "network.01",
+          "domain_id": "network",
+          "task": "Sanal ağ oluşturma",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.02",
+          "domain_id": "network",
+          "task": "IP adresi tahsisi",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.03",
+          "domain_id": "network",
+          "task": "DNS yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G11",
+      "name": "Trafik dağıtımı",
+      "domain_id": "network",
+      "members": [
+        {
+          "task_id": "network.04",
+          "domain_id": "network",
+          "task": "Trafik yönlendirme",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.05",
+          "domain_id": "network",
+          "task": "Yük dengeleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.09",
+          "domain_id": "network",
+          "task": "İçerik dağıtımı",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G12",
+      "name": "Ağ sınırları",
+      "domain_id": "network",
+      "members": [
+        {
+          "task_id": "network.06",
+          "domain_id": "network",
+          "task": "VPN yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.07",
+          "domain_id": "network",
+          "task": "Port yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "network.08",
+          "domain_id": "network",
+          "task": "Güvenlik duvarı yönetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G13",
+      "name": "Kimlik ve roller",
+      "domain_id": "security",
+      "members": [
+        {
+          "task_id": "security.01",
+          "domain_id": "security",
+          "task": "Kullanıcı yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.02",
+          "domain_id": "security",
+          "task": "Rol ve yetki atama",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.03",
+          "domain_id": "security",
+          "task": "Kimlik doğrulama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G14",
+      "name": "Kriptografik işlemler",
+      "domain_id": "security",
+      "members": [
+        {
+          "task_id": "security.05",
+          "domain_id": "security",
+          "task": "Anahtar yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.06",
+          "domain_id": "security",
+          "task": "Sertifika yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.07",
+          "domain_id": "security",
+          "task": "Şifreleme ve şifre çözme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G15",
+      "name": "Güvenlik denetimi",
+      "domain_id": "security",
+      "members": [
+        {
+          "task_id": "security.04",
+          "domain_id": "security",
+          "task": "Erişim denetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.09",
+          "domain_id": "security",
+          "task": "Güvenlik açığı tarama",
+          "role": "primary"
+        },
+        {
+          "task_id": "security.10",
+          "domain_id": "security",
+          "task": "Güvenlik politikası doğrulama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G16",
+      "name": "Derleme hazırlığı",
+      "domain_id": "deployment",
+      "members": [
+        {
+          "task_id": "deployment.01",
+          "domain_id": "deployment",
+          "task": "Kaynak kodu alma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.02",
+          "domain_id": "deployment",
+          "task": "Bağımlılık kurma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.03",
+          "domain_id": "deployment",
+          "task": "Kod derleme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G17",
+      "name": "Paket doğrulama ve yayımlama",
+      "domain_id": "deployment",
+      "members": [
+        {
+          "task_id": "deployment.04",
+          "domain_id": "deployment",
+          "task": "Test çalıştırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.05",
+          "domain_id": "deployment",
+          "task": "Paket oluşturma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.06",
+          "domain_id": "deployment",
+          "task": "Paket yayımlama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G18",
+      "name": "Sürüm dağıtımı",
+      "domain_id": "deployment",
+      "members": [
+        {
+          "task_id": "deployment.07",
+          "domain_id": "deployment",
+          "task": "Uygulama dağıtma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.08",
+          "domain_id": "deployment",
+          "task": "Sürüm güncelleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.09",
+          "domain_id": "deployment",
+          "task": "Önceki sürüme dönme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G19",
+      "name": "Telemetri",
+      "domain_id": "monitoring",
+      "members": [
+        {
+          "task_id": "monitoring.01",
+          "domain_id": "monitoring",
+          "task": "Sistem ölçümlerini toplama",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.02",
+          "domain_id": "monitoring",
+          "task": "Günlük kayıtlarını toplama",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.03",
+          "domain_id": "monitoring",
+          "task": "İşlem izleme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G20",
+      "name": "Sistem arızası tespiti",
+      "domain_id": "monitoring",
+      "members": [
+        {
+          "task_id": "monitoring.04",
+          "domain_id": "monitoring",
+          "task": "Hata tespiti",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.05",
+          "domain_id": "monitoring",
+          "task": "Sağlık kontrolü",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.09",
+          "domain_id": "monitoring",
+          "task": "Kesinti tespiti",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G21",
+      "name": "Performans ve alarm",
+      "domain_id": "monitoring",
+      "members": [
+        {
+          "task_id": "monitoring.06",
+          "domain_id": "monitoring",
+          "task": "Performans ölçümü",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.07",
+          "domain_id": "monitoring",
+          "task": "Eşik denetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.08",
+          "domain_id": "monitoring",
+          "task": "Alarm oluşturma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G22",
+      "name": "Veri alımı ve aktarımı",
+      "domain_id": "data",
+      "members": [
+        {
+          "task_id": "data.01",
+          "domain_id": "data",
+          "task": "Veri toplama",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.02",
+          "domain_id": "data",
+          "task": "Veri ayrıştırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.10",
+          "domain_id": "data",
+          "task": "Veri aktarımı",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G23",
+      "name": "Veri dönüştürme",
+      "domain_id": "data",
+      "members": [
+        {
+          "task_id": "data.03",
+          "domain_id": "data",
+          "task": "Veri temizleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.04",
+          "domain_id": "data",
+          "task": "Veri dönüştürme",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.11",
+          "domain_id": "data",
+          "task": "Veri biçimi dönüştürme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G24",
+      "name": "Veri doğrulama ve sınıflama",
+      "domain_id": "data",
+      "members": [
+        {
+          "task_id": "data.05",
+          "domain_id": "data",
+          "task": "Veri doğrulama",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.06",
+          "domain_id": "data",
+          "task": "Veri filtreleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.08",
+          "domain_id": "data",
+          "task": "Veri sınıflandırma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G25",
+      "name": "Veri akışı ve rapor",
+      "domain_id": "data",
+      "members": [
+        {
+          "task_id": "data.07",
+          "domain_id": "data",
+          "task": "Veri birleştirme",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.09",
+          "domain_id": "data",
+          "task": "Akış verisi işleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "data.12",
+          "domain_id": "data",
+          "task": "Rapor oluşturma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G26",
+      "name": "Entegrasyon tetikleyicileri",
+      "domain_id": "integration",
+      "members": [
+        {
+          "task_id": "integration.01",
+          "domain_id": "integration",
+          "task": "API çağırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.02",
+          "domain_id": "integration",
+          "task": "Webhook çalıştırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.04",
+          "domain_id": "integration",
+          "task": "Olay tetikleme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G27",
+      "name": "Görev sıralama ve kuyruklama",
+      "domain_id": "integration",
+      "members": [
+        {
+          "task_id": "integration.03",
+          "domain_id": "integration",
+          "task": "Mesaj kuyruğu yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.05",
+          "domain_id": "integration",
+          "task": "Görev sıralama",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.06",
+          "domain_id": "integration",
+          "task": "Görev zincirleme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G28",
+      "name": "Eşzamanlı görev denetimi",
+      "domain_id": "integration",
+      "members": [
+        {
+          "task_id": "integration.07",
+          "domain_id": "integration",
+          "task": "Eşzamanlı görev yürütme",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.08",
+          "domain_id": "integration",
+          "task": "Bağımlılık denetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.09",
+          "domain_id": "integration",
+          "task": "Başarısız işlemi yeniden deneme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G29",
+      "name": "Tüketim ve maliyet ölçümü",
+      "domain_id": "economics",
+      "members": [
+        {
+          "task_id": "economics.01",
+          "domain_id": "economics",
+          "task": "Kaynak tüketimi ölçme",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.02",
+          "domain_id": "economics",
+          "task": "İşlem maliyeti hesaplama",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.03",
+          "domain_id": "economics",
+          "task": "Enerji tüketimi ölçme",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G30",
+      "name": "Kota ve bütçe",
+      "domain_id": "economics",
+      "members": [
+        {
+          "task_id": "economics.04",
+          "domain_id": "economics",
+          "task": "Kota yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.05",
+          "domain_id": "economics",
+          "task": "Bütçe denetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.06",
+          "domain_id": "economics",
+          "task": "Faturalandırma",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G31",
+      "name": "Otomatik arıza kurtarma",
+      "domain_id": "continuity",
+      "members": [
+        {
+          "task_id": "continuity.01",
+          "domain_id": "continuity",
+          "task": "Otomatik yeniden başlatma",
+          "role": "primary"
+        },
+        {
+          "task_id": "continuity.02",
+          "domain_id": "continuity",
+          "task": "Arızalı kaynağı değiştirme",
+          "role": "primary"
+        },
+        {
+          "task_id": "continuity.03",
+          "domain_id": "continuity",
+          "task": "Yedek sisteme geçiş",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G32",
+      "name": "Felaket kurtarma ve bütünlük",
+      "domain_id": "continuity",
+      "members": [
+        {
+          "task_id": "continuity.04",
+          "domain_id": "continuity",
+          "task": "Felaket kurtarma",
+          "role": "primary"
+        },
+        {
+          "task_id": "continuity.05",
+          "domain_id": "continuity",
+          "task": "Sistem durumunu eşitleme",
+          "role": "primary"
+        },
+        {
+          "task_id": "continuity.06",
+          "domain_id": "continuity",
+          "task": "Veri bütünlüğü doğrulama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G33",
+      "name": "Güvenli altyapı hazırlığı",
+      "domain_id": "cross_domain",
+      "members": [
+        {
+          "task_id": "security.08",
+          "domain_id": "security",
+          "task": "Gizli bilgi yönetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.10",
+          "domain_id": "deployment",
+          "task": "Ortam yapılandırma",
+          "role": "primary"
+        },
+        {
+          "task_id": "deployment.11",
+          "domain_id": "deployment",
+          "task": "Altyapı sağlama",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G34",
+      "name": "Hizmet erişilebilirliği denetimi",
+      "domain_id": "cross_domain",
+      "members": [
+        {
+          "task_id": "network.10",
+          "domain_id": "network",
+          "task": "Ağ bağlantısı denetimi",
+          "role": "primary"
+        },
+        {
+          "task_id": "monitoring.10",
+          "domain_id": "monitoring",
+          "task": "Denetim kaydı oluşturma",
+          "role": "primary"
+        },
+        {
+          "task_id": "continuity.07",
+          "domain_id": "continuity",
+          "task": "Hizmet sürekliliği denetimi",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G35",
+      "name": "Kalıcı iş akışı",
+      "domain_id": "integration",
+      "members": [
+        {
+          "task_id": "integration.10",
+          "domain_id": "integration",
+          "task": "Görev durumu saklama",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.11",
+          "domain_id": "integration",
+          "task": "İş akışı yürütme",
+          "role": "primary"
+        },
+        {
+          "task_id": "integration.06",
+          "domain_id": "integration",
+          "task": "Görev zincirleme",
+          "role": "reference"
+        }
+      ]
+    },
+    {
+      "group_id": "CLOUD-G36",
+      "name": "Kaynak verimliliği",
+      "domain_id": "economics",
+      "members": [
+        {
+          "task_id": "economics.07",
+          "domain_id": "economics",
+          "task": "Kullanılmayan kaynakları tespit etme",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.08",
+          "domain_id": "economics",
+          "task": "Kaynak kullanımını optimize etme",
+          "role": "primary"
+        },
+        {
+          "task_id": "economics.01",
+          "domain_id": "economics",
+          "task": "Kaynak tüketimi ölçme",
+          "role": "reference"
+        }
+      ]
+    }
+  ]
+}
