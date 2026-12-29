@@ -17,23 +17,31 @@ Soyut bir işleyişi bağımsız uygulamak da tek başına bu bedelleri doğurma
 
 ## 12 aylık hesap dönemi
 
-**Cari kazanç (K)**, tasarımın kullanıldığı ve sözleşmede tanımlanan işin
-ilgili 12 aylık dönemdeki cari kazancıdır. Şirketin toplam cirosu, diğer
-işlerin kazançları ve otomasyonun sağladığı tasarruf tutarı hesap tabanı olarak kullanılmaz.
+**Cari kazanç (K)**, yalnızca tasarımın kullanıldığı ve sözleşmede tanımlanan
+işin 12 aylık cari kazancıdır. Bu işe ait gelir ve giderler ayrı hesaplanır.
+Şirketin yıllık zararı veya diğer işlerin zararları K'dan düşülmez.
+Şirketin toplam cirosu, diğer işlerin kazançları ve otomasyonun sağladığı
+tasarruf tutarı hesap tabanı olarak kullanılmaz.
 
-**Yıllık verimlilik artışı (V)**, aynı işte otomasyonla sağlanan verimlilik
-artışının sözleşmede tanımlanan referans düzeye göre yüzde olarak ölçümüdür.
-Bu oran yalnızca ek primin uygulanıp uygulanmayacağını belirler.
+**Tasarımın yıllık verimlilik artışı (V)** yalnızca tasarımın ilgili işte
+sağladığı artıştır. Aynı 12 aylık dönemde, tasarıma özgü gösterge ve
+sözleşmede belirlenen referans düzey kullanılarak ölçülür. Şirketin genel
+verimliliği, kârı veya zararı bu ölçümü etkilemez. %60 eşiği yalnızca
+ek primin uygulanıp uygulanmayacağını belirler.
 
-| Yıllık verimlilik artışı | Sanatçı payı | Ek prim | Toplam |
+| Tasarımın yıllık verimlilik artışı | Sanatçı payı | Ek prim | Toplam |
 | --- | ---: | ---: | ---: |
 | %60 veya daha düşük | K × %5 | 0 | K × %5 |
 | %60'ın üzerinde | K × %5 | K × %5 | K × %10 |
 
 Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim yoktur.
-Cari kazanç sıfırsa veya iş zarar etmişse o dönem için pay ve prim sıfırdır.
+Şirket yılı zararla kapatsa bile ilgili işin cari kazancı pozitifse
+sanatçı payı ve koşulu sağlanan prim bu kazanç üzerinden hesaplanır.
+Yalnızca ilgili işin cari kazancı sıfır veya negatifse o dönem için
+pay ve prim sıfırdır.
 
-Örneğin, işin yıllık cari kazancı 1.000.000 TL ise %60 verimlilik artışında
+Örneğin şirketin yıllık zararı 2.000.000 TL, tasarımın kullanıldığı işin
+cari kazancı 1.000.000 TL olsun. Tasarımın yıllık verimlilik artışı %60 ise
 sanatçı payı 50.000 TL olur. Artış %61 ise 50.000 TL ek primle toplam
 100.000 TL olur.
 
@@ -49,8 +57,8 @@ Taraflar sözleşmede aşağıdaki hususları açıkça belirtir.
 - İzin verilen mali hakların her biri ve kullanım sınırları.
 - Hesap döneminin başlangıcı, işe ait gelir ve giderlerin nasıl ayrılacağı,
   cari kazancın muhasebe esası ve doğrulamada kullanılacak kayıtlar.
-- Verimlilik göstergesi, referans dönem, karşılaştırılabilir iş hacmi,
-  otomasyonun etkisini ayırma yöntemi ve ölçüm verilerinin doğrulanması.
+- Tasarıma özgü verimlilik göstergesi, referans dönem, karşılaştırılabilir iş hacmi,
+  tasarımın etkisini ayırma yöntemi ve ölçüm verilerinin doğrulanması.
 - Yukarıdaki oranlar, raporlama tarihi, ödeme tarihi ve para birimi.
 
 Ek prim nakit olarak veya tarafların yazılı mutabakatıyla eşdeğer değerde
