@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "source": "https://spec.org/power_ssj2008/results/res2026q2/power_ssj2008-20260409-01569.html",
+  "test_date": "2026-04-09",
+  "publication_date": "2026-05-12",
+  "server": {"model": "Dell PowerEdge XR8720t", "cpu": "Intel Xeon 6776P-B", "nodes": 1, "physical_cores": 72, "hardware_threads": 144, "memory_reported_gb": 256, "disk_reported_gb": 960, "network_reported_mbit_s": 10000, "os": "Red Hat Enterprise Linux 10.0", "benchmark": "SPECpower_ssj2008", "overall_ssj_ops_per_watt": 21433},
+  "measurements": [
+    {"target_pct": 0, "actual_pct_tenths": 0, "ssj_ops_s": 0, "power_w": 129},
+    {"target_pct": 10, "actual_pct_tenths": 100, "ssj_ops_s": 1098349, "power_w": 141},
+    {"target_pct": 20, "actual_pct_tenths": 200, "ssj_ops_s": 2201585, "power_w": 158},
+    {"target_pct": 30, "actual_pct_tenths": 300, "ssj_ops_s": 3300064, "power_w": 177},
+    {"target_pct": 40, "actual_pct_tenths": 400, "ssj_ops_s": 4404871, "power_w": 199},
+    {"target_pct": 50, "actual_pct_tenths": 501, "ssj_ops_s": 5508437, "power_w": 228},
+    {"target_pct": 60, "actual_pct_tenths": 599, "ssj_ops_s": 6596570, "power_w": 262},
+    {"target_pct": 70, "actual_pct_tenths": 700, "ssj_ops_s": 7702255, "power_w": 303},
+    {"target_pct": 80, "actual_pct_tenths": 799, "ssj_ops_s": 8796557, "power_w": 358},
+    {"target_pct": 90, "actual_pct_tenths": 899, "ssj_ops_s": 9897102, "power_w": 414},
+    {"target_pct": 100, "actual_pct_tenths": 998, "ssj_ops_s": 10984179, "power_w": 454}
+  ]
+}
