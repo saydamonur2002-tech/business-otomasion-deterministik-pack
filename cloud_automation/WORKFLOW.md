@@ -1,5 +1,7 @@
 # Workflow + ANTİ-JEPA — otomasyon başlangıcı
 
+**Tasarım lisansı:** Bu belgedeki hak sahibine ait özgün ve telif hakkıyla korunabilir tasarım anlatımı ve çizimi [CC BY-NC 4.0 / ayrı ticari lisans](../DESIGN-LICENSE.md) kapsamındadır. Kod örnekleri, komutlar, olgusal ölçümler ve soyut çalışma yöntemleri bu tasarım kısıtlamasına tabi değildir.
+
 **Kapsam:** 106 kayıtlı bulut görevi; 4 mevcut gerçek pilot bağlaması.
 Yeni sistemin başlangıcı eski eşleştirici ve 6.2.1-b zincir doğrulayıcıyı çağırmaz.
 Orijinal teslim, koordinatör, data_automation.py, capacity.py ve standard_adapter.py korunur.
