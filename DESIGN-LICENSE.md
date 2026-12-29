@@ -3,10 +3,22 @@
 **Eser sahibi / lisans veren:** saydamonur2002-tech (GitHub kullanıcı adı), yalnız
 kendisinin hak sahibi veya lisans vermeye yetkili olduğu özgün eserler bakımından.
 
-**Tasarım lisansı:*
+## Kullanım kapsamı
 
-CC BY-NC 4.0 
+Açıkça işaretlenmiş özgün çizimler, şemalar, tasarım görselleri ve tasarım
+anlatımları [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en)
+kapsamında gayriticari amaçlarla kullanılabilir. [Atıf rehberi](ARTIST-LICENSE.md)
+eser sahibinin nasıl belirtileceğini açıklar.
 
+Korunan eserin izin gerektiren ticari kullanımı için [ayrı ticari tasarım
+lisansı](COMMERCIAL-LICENSE.md) sunulur. Sanatçı payı ve ek prim yalnızca
+bu ayrı sözleşmenin kapsamındadır. CC BY-NC 4.0 koşulları değişmez.
+
+Yazılım, kod örnekleri, salt işlevsel yöntemler ve olgusal sonuçlar bu
+tasarım koşullarının dışındadır. Yazılım için [GNU GPL v3](LICENSE) ve
+varsa ilgili bileşenin kendi lisansı geçerlidir.
+
+## CC BY-NC 4.0
 
 Attribution-NonCommercial 4.0 International
 
@@ -101,7 +113,3 @@ Section 8 – Interpretation.
     To the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions.
     No term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor.
     Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority.
-
-About Creative Commons
-
-Creative Commons is not a party to its public licenses. Notwithstanding, Creative Commons may elect to apply one of its public licenses to material it publishes and in those instances will be considered the "Licensor." The text of the Creative Commons public licenses is dedicated to the public domain under the CC0 Public Domain Dedication. Except for the limited purpose of indicating that material is shared under a Creative Commons public license or as otherwise permitted by the Creative Commons policies published at c

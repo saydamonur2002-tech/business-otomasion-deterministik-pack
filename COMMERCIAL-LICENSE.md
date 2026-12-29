@@ -1,36 +1,61 @@
-# Ticari kullanım ve telif bedeli
+# Ticari tasarım lisansı ve sanatçı payı
 
-## Yazılım
-GNU GPL V3 kapsamındaki kodu, lisans bildirimlerini koruyarak
-ticari ürünlerde kullanabilirsiniz. Bu kullanım için tasarım telifi ödenmez.
+## Kapsam
 
-## Özgün tasarım eserleri
+Bu koşullar, [tasarım lisansıyla](DESIGN-LICENSE.md) açıkça işaretlenen ve
+hak sahibinin lisanslamaya yetkili olduğu özgün eserlerin izin gerektiren
+ticari kullanımları için sunulur. Kurumsal müşteriler, kullanacakları eseri
+ve ilgili işi belirterek [hak sahibinden](https://github.com/saydamonur2002-tech)
+ayrı yazılı ticari lisans talep edebilir.
 
-[Tasarım lisansı](DESIGN-LICENSE.md) ile açıkça işaretlenmiş eserler için
-CC BY-NC 4.0 ticari kullanım izni sağlamaz. Örneğin, korunan bir şemayı
-ücretli bir yayında çoğaltmak için izin gerekiyorsa, kullanımdan önce
-[hak sahibinden](https://github.com/saydamonur2002-tech) ayrı yazılı izin alın.
+Bir kuruluşun kullanımı, yalnızca kurumsal kimliği nedeniyle ticari sayılmaz.
+CC BY-NC 4.0 kapsamında izin verilen gayriticari kullanımlara bu ücretler uygulanmaz.
 
-## İzin talebi
+[GNU GPL v3](LICENSE) kapsamındaki yazılımı ticari amaçla kullanmak dahil
+lisansın tanıdığı hakları kullanmak, sanatçı payı veya prim yükümlülüğü doğurmaz.
+Soyut bir işleyişi bağımsız uygulamak da tek başına bu bedelleri doğurmaz.
 
-Talebinizde aşağıdaki bilgileri belirtin.
+## 12 aylık hesap dönemi
 
-- Eserin adı, dosya bağlantısı ve sürümü
-- Kullanacak kişi veya kurum
-- Çoğaltma, yayımlama, dağıtma veya uyarlama gibi talep edilen kullanımlar
-- Ürün, yayın kanalı, bölge, süre ve tahmini dağıtım miktarı
-- Varsa alt lisans veya münhasırlık talebi
+**Cari kazanç (K)**, tasarımın kullanıldığı ve sözleşmede tanımlanan işin
+ilgili 12 aylık dönemdeki cari kazancıdır. Şirketin toplam cirosu, diğer
+işlerin kazançları ve otomasyonun sağladığı tasarruf tutarı hesap tabanı olarak kullanılmaz.
 
-Taraflar izin verilen kullanımları, atıf biçimini, süreyi ve varsa bedeli,
-para birimini, hesaplama yöntemini ve ödeme tarihlerini yazılı sözleşmede
-belirler. Bu sayfa tek başına ticari izin vermez, sabit ücret veya otomatik
-telif borcu oluşturmaz.
+**Yıllık verimlilik artışı (V)**, aynı işte otomasyonla sağlanan verimlilik
+artışının sözleşmede tanımlanan referans düzeye göre yüzde olarak ölçümüdür.
+Bu oran yalnızca ek primin uygulanıp uygulanmayacağını belirler.
 
-Mevcut lisanslar, kanuni istisnalar, soyut yöntemlerin bağımsız uygulanması,
-üçüncü taraf hakları ve arşiv teslimlerine ilişkin koşullar saklıdır.
+| Yıllık verimlilik artışı | Sanatçı payı | Ek prim | Toplam |
+| --- | ---: | ---: | ---: |
+| %60 veya daha düşük | K × %5 | 0 | K × %5 |
+| %60'ın üzerinde | K × %5 | K × %5 | K × %10 |
 
-ÜRÜNÜN BEDELİ
+Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim yoktur.
+Cari kazanç sıfırsa veya iş zarar etmişse o dönem için pay ve prim sıfırdır.
 
-sivil kullanımda serbesttir.bu sanatçı beyanıdır.ticari ve KURUMSAL kullanımda yüzde 5 eser payı /ticari bedel alınır.
-yüzde 60 verimlilik kosulunu aştıgında ek yüzde 5 prim alınır.
-prim ve ek ücret ve anlık getirdiği degerlenme oranında hisse olarak alınabilir.
+Örneğin, işin yıllık cari kazancı 1.000.000 TL ise %60 verimlilik artışında
+sanatçı payı 50.000 TL olur. Artış %61 ise 50.000 TL ek primle toplam
+100.000 TL olur.
+
+## Yazılı izin ve ödeme
+
+Bu belge ticari tasarım lisansının standart koşullarını açıklar. Ticari izin
+ve bu koşullara bağlı ödeme yükümlülüğü ayrı yazılı sözleşmeyle kurulur.
+Belgenin yayımlanması tek başına izin vermez veya otomatik borç doğurmaz.
+
+Taraflar sözleşmede aşağıdaki hususları açıkça belirtir.
+
+- Eserin adı, sürümü, ilgili iş, lisans alan, süre ve bölge.
+- İzin verilen mali hakların her biri ve kullanım sınırları.
+- Hesap döneminin başlangıcı, işe ait gelir ve giderlerin nasıl ayrılacağı,
+  cari kazancın muhasebe esası ve doğrulamada kullanılacak kayıtlar.
+- Verimlilik göstergesi, referans dönem, karşılaştırılabilir iş hacmi,
+  otomasyonun etkisini ayırma yöntemi ve ölçüm verilerinin doğrulanması.
+- Yukarıdaki oranlar, raporlama tarihi, ödeme tarihi ve para birimi.
+
+Ek prim nakit olarak veya tarafların yazılı mutabakatıyla eşdeğer değerde
+hisse olarak ödenebilir. Hisse seçilirse değerleme tarihi, yöntemi ve devir
+koşulları sözleşmede belirtilir. %5 prim oranı doğrudan şirket hissesi oranı değildir.
+
+Kanuni istisnalar, önceden verilmiş izinler, üçüncü taraf lisansları ve
+arşivlerdeki ayrı lisans koşulları saklıdır.

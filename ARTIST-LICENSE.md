@@ -24,4 +24,4 @@ Atfı kullandığınız esere göre düzenleyin. Başka bir sanatçı belirtilmi
 onun bilgilerini koruyun. Bu rehber üçüncü kişilerin haklarını devretmez.
 
 [Ticari kullanım talepleri](COMMERCIAL-LICENSE.md) ayrı değerlendirilir.
-Yazılımın kapsamı [MIT lisansında](LICENSE) açıklanmıştır.
+[GNU GPL v3](LICENSE) kapsamındaki yazılım hakları için sanatçı payı veya prim alınmaz.
