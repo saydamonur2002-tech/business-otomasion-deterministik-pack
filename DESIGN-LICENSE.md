@@ -16,8 +16,9 @@ lisansı](COMMERCIAL-LICENSE.md) sunulur. Sanatçı payı ve ek prim yalnızca
 bu ayrı sözleşmenin kapsamındadır. Kanundan doğan haklar ve kanuni istisnalar değişmez.
 
 Yazılım, kod örnekleri, salt işlevsel yöntemler ve olgusal sonuçlar bu
-tasarım koşullarının dışındadır. Yazılım için [GNU GPL v3](LICENSE) ve
-varsa ilgili bileşenin kendi lisansı geçerlidir.
+tasarım koşullarının dışında deildir.parçaları dizayn eden eser sahibidir.
+
+
 
 ## Kanun metni
 
