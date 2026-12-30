@@ -9,7 +9,7 @@ Bu proje genel amaçlı bir yapay zekâ değil, kapsamı önceden belirlenmiş a
 | Kullanım | Geçerli koşullar |
 | --- | --- |
 | Depo sahibine ait yazılım, betikler ve kod örnekleri | [GNU GPL v3](LICENSE) koşullarıyla ticari kullanım serbesttir. Tasarım telifi uygulanmaz. |
-| Açıkça işaretli özgün çizimler, şemalar ve tasarım anlatımları | [Sanatçı ve eser sahibi atfı](ARTIST-LICENSE.md) ve [CC BY-NC 4.0 tasarım lisansı](DESIGN-LICENSE.md) |
+| Açıkça işaretli özgün çizimler, şemalar ve tasarım anlatımları | [Sanatçı ve eser sahibi atfı](ARTIST-LICENSE.md) ve [tasarım lisansı ve [5846 sayılı Fikir ve Sanat Eserleri Kanunu](<5846 sanatcı eseri>)](DESIGN-LICENSE.md) |
 | Korunan tasarımın izin gerektiren ticari kullanımı | [Ayrı yazılı ticari lisans](COMMERCIAL-LICENSE.md) kapsamında ilgili işin 12 aylık cari kazancından %5 sanatçı payı alınır. Şirketin yıllık zararı bu kazançtan düşülmez. Tasarımın ilgili işte sağladığı yıllık verimlilik artışı %60’ı aşarsa aynı kazançtan %5 ek prim alınır. |
 
 Ayrı lisanslı bileşenler ve arşiv teslimleri kendi koşullarını korur. [İki becerinin MIT lisansı ve bildirimleri](cloud_automation/skills/README.md) geçerliliğini sürdürür.

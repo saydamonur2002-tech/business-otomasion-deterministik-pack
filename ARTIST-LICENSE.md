@@ -6,8 +6,8 @@ yetkili olduğu özgün çizimler, şemalar, görseller ve tasarım anlatımlar�
 
 ## Gayriticari kullanım
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
-kapsamında eseri gayriticari amaçlarla paylaşabilir ve uyarlayabilirsiniz.
+[5846 sayılı Fikir ve Sanat Eserleri Kanunu](<5846 sanatcı eseri>) kapsamında, eser sahibinin izin verdiği
+gayriticari kullanımlarda eseri paylaşabilir ve uyarlayabilirsiniz.
 Paylaşırken eserle birlikte belirtilen sanatçı veya eser sahibi adını, sağlanan
 telif ve lisans bildirimlerini koruyun. Kaynağa ve lisansa bağlantı verin,
 yaptığınız değişiklikleri belirtin ve önceki değişiklik bildirimlerini saklayın.
@@ -17,7 +17,7 @@ Eser sahibinin kullanımı onayladığı izlenimini vermeyin.
 
 > “Workflow + ANTİ-JEPA” — saydamonur2002-tech.
 > [Özgün tasarım anlatımı](cloud_automation/WORKFLOW.md).
-> [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+> 5846 sayılı Kanun kapsamında.
 > Değişiklikler — anlatım kısaltıldı.
 
 Atfı kullandığınız esere göre düzenleyin. Başka bir sanatçı belirtilmişse
