@@ -34,7 +34,7 @@ ek primin uygulanıp uygulanmayacağını belirler.
 | %60'ın altında | K × %5 | K × %5 | K × %5 |
 | %60'ın üzerinde ve ya eşit| K × %5 | K × %5 | K × %10 |
 
-Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim yoktur.
+Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim vardır
 Şirket yılı zararla kapatsa bile ilgili işin arzu edilen işte beklenen verimliligi sağlaması önemlidir.
 sanatçı payı ve koşulu sağlanan prim bu kazanç üzerinden hesaplanır.
 
