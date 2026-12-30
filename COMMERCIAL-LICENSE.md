@@ -11,9 +11,9 @@ ayrı yazılı ticari lisans talep edebilir.
 Bir kuruluşun kullanımı, yalnızca kurumsal kimliği nedeniyle ticari sayılmaz.
 5846 sayılı Kanun uyarınca izin gerektirmeyen veya eser sahibince ayrıca izin verilen gayriticari kullanımlara bu ücretler uygulanmaz.
 
-[GNU GPL v3](LICENSE) kapsamındaki yazılımı ticari amaçla kullanmak dahil
-lisansın tanıdığı hakları kullanmak, sanatçı payı veya prim yükümlülüğü doğurmaz.
-Soyut bir işleyişi bağımsız uygulamak da tek başına bu bedelleri doğurmaz.
+5846 fikri mülkiyet yasası gereğince yazılımı ticari amaçla kullanmak dahil
+eser sahibinin tanıdığı hakları kullanmak, sanatçı payı veya prim yükümlülüğü doğurur.<kurumsal ve ticari kullanımda verilen koşullar geçerlidir>
+sivil kullanım serbesttir
 
 ## 12 aylık hesap dönemi
 
