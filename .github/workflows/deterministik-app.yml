@@ -25,6 +25,7 @@ jobs:
       - name: Unit, CLI, MCP and determinism
         run: |
           python -m unittest discover -s . -p 'test_*.py' -v
+          python -m unittest discover -t . -s cloud_automation -p 'test_*.py' -v
           python otomasyon_betigi.py --dogrula
 
   skillpack-contract:
