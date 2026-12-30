@@ -38,7 +38,10 @@ Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim va
 Şirket yılı zararla kapatsa bile ilgili işin arzu edilen işte beklenen verimliligi sağlaması önemlidir.
 sanatçı payı ve koşulu sağlanan prim bu kazanç üzerinden hesaplanır.
 
-kapsam sadece ilgili iş ve kazandırılan verimlilik ile ilgilidir.şirkwtin çirosu işin zarar etmesi deil
+kapsam sadece ilgili iş ve kazandırılan verimlilik ile ilgilidir.şirkwtin çirosu işin zarar etmesi deil.
+
+verimlilik hesabında TOPLAM FAKTÖR VERİMLİLİGİ(tfv) esas alınır.
+
 ## Yazılı izin ve ödeme
 
 Bu belge ticari tasarım lisansının standart koşullarını açıklar. Ticari izin
