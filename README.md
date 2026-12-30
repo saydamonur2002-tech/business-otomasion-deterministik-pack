@@ -4,6 +4,8 @@
 
 Bu proje genel amaçlı bir yapay zekâ değil, kapsamı önceden belirlenmiş aplikasyon işlerini otomatikleştirmek için tasarlanmış modüler bir otomasyon sistemidir.
 
+anti-JEPA bu tasarıma baglı ve bagımsız ayrı eserdir.koşullar onun içinde geçerlidir.
+
 ## Lisanslar ve telif hakları
 
 | Kullanım | Geçerli koşullar |
