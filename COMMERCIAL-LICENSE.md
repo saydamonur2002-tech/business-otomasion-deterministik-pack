@@ -35,16 +35,10 @@ ek primin uygulanıp uygulanmayacağını belirler.
 | %60'ın üzerinde ve ya eşit| K × %5 | K × %5 | K × %10 |
 
 Her iki oran aynı dönemin aynı cari kazancına uygulanır. Tam %60'ta prim yoktur.
-Şirket yılı zararla kapatsa bile ilgili işin cari kazancı pozitifse
+Şirket yılı zararla kapatsa bile ilgili işin arzu edilen işte beklenen verimliligi sağlaması önemlidir.
 sanatçı payı ve koşulu sağlanan prim bu kazanç üzerinden hesaplanır.
-Yalnızca ilgili işin cari kazancı sıfır veya negatifse o dönem için
-pay ve prim sıfırdır.
 
-Örneğin şirketin yıllık zararı 2.000.000 TL, tasarımın kullanıldığı işin
-cari kazancı 1.000.000 TL olsun. Tasarımın yıllık verimlilik artışı %60 ise
-sanatçı payı 50.000 TL olur. Artış %61 ise 50.000 TL ek primle toplam
-100.000 TL olur.
-
+kapsam sadece ilgili iş ve kazandırılan verimlilik ile ilgilidir.şirkwtin çirosu işin zarar etmesi deil
 ## Yazılı izin ve ödeme
 
 Bu belge ticari tasarım lisansının standart koşullarını açıklar. Ticari izin
