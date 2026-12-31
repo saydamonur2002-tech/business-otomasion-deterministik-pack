@@ -4,6 +4,9 @@
 
 Aplikasyonlarda tekrar eden işleri zincirlemek için tasarlanmış basit bir modül. Dış bağımlılık yok, tek Python dosyası. Girdi etiketlerinden istenen çıktıya giden aday planları anında listeler.
 
+Kurumsal uygulama öncesi kapsam ve sınırlar için
+[Kurumsal kapsam belgeleri](KURUM_SCOPE_BELGESI.md) kullanılmalıdır.
+
 ---
 
 ## Ne işe yarar?
