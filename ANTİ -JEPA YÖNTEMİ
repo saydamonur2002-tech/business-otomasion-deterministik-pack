@@ -1,0 +1,126 @@
+Temsil ⇒ Soyuttan somutlaşan sentetik durumsal olgulardır.
+Algı ⇒ Sahte olaylar [?] basit ve kolay görevler [?] olarak sınatılır [?].
+Her olgunun olası çözümleri sunulmak yerine yöntem verilir.
+Sınama öncesi yöntem ↳ Araçlar, kullanımı ve çalışma mimarisi öğretilir.
+Aktör ⇒ yoktur. Model en mantıklı seçeneği seçer.
+
+4 ... [?]
+
+• skillpack=>otomasyon modüülleri
+• Hafıza ⇒ komut zinciri [?]
+• (Kalkülatif) ⇒ işlem dönüşümü [?]
+• Data ⇒ ARŞİVDİR
+
+İşlem dönüşümü → Yapılan işin nasıl yapılacağı basit parçalar ile ayrıştırılıp ADIMA dönüştürülür. Bu sayede model o işi yaptığında benzer durumlarda aynı işi yapar. Girdi farklı olsa bile çıktı o adımla işler. ⇒ Anlam hariç [?]
+
+Yapılandırıcı → Çıktıyı sınayan mimaridir.
+Basit + çok [?] + kolay görevler uygulanır.
+
+ANTİ-JEPA, sayfa 2
+
+Görev tanımı ⇒ Sanal dünyayı ⇒ Bilgisayar işlevi ve insan ilişkilerini kurallaştırarak nedensel zincirle yeniden tanımlamaktır.
+Komut → Mimari işlem → Çıktı
+Anti-JEPA eğitimi → Kod parçaları ile çeşitli kombinasyonlar arasında en uygun eşleştirmeyi yaptırmak için yapılır.
+
+AMAÇ ⇒ Matematiksel-Mantıksal dünyayı canlı [?] dünyaya bağlamak için Kantçı [?] mimariyi kullanmaktır.
+Anti-JEPA ⇒ Kantçıdır [?].
+↳ Uyum → Başlangıç durumunda oluşacak koşulları belirleyip uygun eşleme-işlemi kullanıcı komutlarından tanımlayarak belirlemektir. (Önce dil deil (X) sonra işlem [?])
+
+• x = Girdi
+• y = İlişki
+• z ⇒ Gereklilik bağı
+• c = Eşleme (işlem)
+
+Kavramsallaştırma ↳ Yapılan iş eşleştirme:
+
+• Dil: Kod ve insan dili
+• Araç: Skills
+• ARAYÜZ = Görünüm
+
+ANTİ-JEPA, sayfa 3
+
+Önce tanımlama yapılır.sonra ufak ve çoklu varyasayon adımlar ile maruziyet olusturulur
+iş önce küçük adımlara bölünür.
+
+basit=>çok fazla =>farklı çaşitliliklarde.
+KURAL MİMARİSİ YOKTUR.KOŞUL BELİRTME VARDIR.
+durumsallıkla ilgilidir.
+
+Adaptif?birikimswl deil?seçilimsel olmalı.bu sayede eleme deil?hangi kuralın gerekli oldugunu bulabilmesi önemli?
+
+Anlat
+Oldugu gibi göster.
+Ve anlat.metni getir direkt
+İyi 0 ve 1 matematiksel düzlemdw iyi bir karat modeli çıkar
+Sadece=>yazdıgım pasajlaeı tek bir metinde birlestir
+Çeliştim mi?
+Bardsk yarımdır.
+Dolu ve boş deil
+Denetimi=>koşullu ve adaptif yapacaz.bu sayede mantıksal olarka daha esnek olacsk
+JEPA=>ters çevir budur.
+
+ANTİ-JEPA, sayda 4
+
+Ters görme ⇒ Bağıntı mimarisi → Kelimeleri ilişkilendirme (örüntüleştirme)
+Obje 1, Obje 2, Obje 3:
+    • İlişki parçada → Sayısal ... [?]
+    • Temel parçada → sabit bağıntı → Kurallandırma → yani mantıksal episteme çıkarımı
+(Vektör mimarisi değil) → Klasik denetim [?] “...” [?]
+Sıklık yasak X. İstatistiki kullanımın hangi amaçla seçildiği önemli.
+TERS-CBOW
+X (girdi) ⇒ { Parça 1, 2, ... x } → dağıtık kod → Çıktı [Sonra]
+Dağıtık kuralların sentezlenmesi sonucunda oluşan mantıksal çıktı oluşturma.
+Kod dili → Linguistik yaklaşımla [?] sentezlenen “C” [?]
+(Eşleştirmeli) → Dil ⇒ Kod parçacıklı dönüşüm [?]
+Sembolik yapılar = Dilde tanımlar.
+
+ama
+
+ANTİ-JEPA, sayfa 5
+
+Bilmiyorum = Konu hakkında olmayan datada iş yapılmaz.
+Data ⇒ Anlık çekilir ⇒ Hafızada kullanılır.
+[AI SDK] ⇒ Data = Anlık netten çekilir. Gerekli [?] iş verilir? → Hafıza ← Önemlilik
+Eşleştirici ile yapılacak [?] (Linguistik kod yazımı [?]) = Arşivleme
+Kişi (kullanıcı) öz tanıtması [?] tutulur.
+⇒ Yani içerik üretimi
+Girdi: Parça 1 (Data) ... Girdi: Parça α ⇒ Sembolik içerik üretilir (epistem, eylem [?])
+⇓ Nedensellik mimarisi ile ya da olağan senaryo kalıpları bulunur.
+⇓ Özel Skillpack ile araçlar [?] tasarlanır ⇒ otomatik ... [?]
+⇐ Tasarı üzerinde işlem yapılarak üretim yapılır.
+Görsel + Metin + Ses
+
+ANTİ-JEPA, sayfa 6
+
+(Geniş [?] matematik? O da benim alanım değil!!!)
+Hesaplama ⇒ İşlemci + RAM + Bellek
+Kombinasyondur [?]. Abartma, gerektiği kadar hesapla.
+⇒ Minimum iş ⇒ Maksimum verim + Metin çıktısı?
+⇒ İşi tek başına hiç kimse yapamaz. Uygun alet olmadığı sürece süreç uzar ve enerji israfıdır.
+Dil (LM)
+Mantıksal LM + Skillpack ⇒ Hızlı adımlar ve yeterli çıktı
+...
+Sana bir soru 0 ve 1 arasında kararı nasıl verirsin.
+Akarak.
+Ama akısı da nasıl belirlersin.çogunlukla zordur.
+O dq teslanın hatası
+Direnc işe yaramaz.
+0 ve 1 de yönelimle olur.
+Kabul değildir.=>bazen yanlıs tarafs yönelmek
+Bunu simüle edeliö hadi?
+Bunun felsefi adı ne?
+Taoizm ilginç deil mi?
+Logos ile taoizm birlesirsw ne olur
+=>kim?söyledi antik çaglarda
+Stoacılar yalancıdır.
+Sokrates de eksiktir
+Heraklitos ateşi ne?
+Herakleitos'un ateş ve zıtların birliği (polemos) fikrini, benim kurduğum 0-1 karar ve akış modeliyle karşılaştır.
+
+ANTİ-JEPA , sayfa 7
+
+bu yöntem llm için deildir.dil modeli içinde.
+kural tabanlı çalısan otomasyon modülleri için tasarlanmıstır.
+llm ve dil arayüzleri için uygun deildir.
+tasarımımın kullanımı kendi patentim dısında
+hiç bir dil modeline uygulanamaz. 
