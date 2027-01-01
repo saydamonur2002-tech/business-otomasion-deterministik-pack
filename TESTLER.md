@@ -37,3 +37,7 @@ bu CI kapsamına alınmamıştır.
 - Doğrulayıcı CLI sözleşme vektörleri: 27/27.
 - Yerel ortamda pytest bulunmadığı için paketlerin tam pytest takımları
   yerel olarak çalıştırılmadı; GitHub Actions bunları bağımsız işler olarak koşar.
+
+Sonraki düzeltmede eşleştirici vektörleri mevcut arşiv kayıtlarına uyarlandı.
+Özgün teslimattaki `assets/arsiv.jsonl` manifest özeti uyuşmazlığı ayrı olarak
+devam eder; bu düzeltme bütünlük kapısını veya özgün ZIP'i değiştirmez.

@@ -1,4 +1,5 @@
 """Sözleşme testleri: vektörleri gerçek CLI üzerinde çalıştırır (Skillpack 3.0.0 §7)."""
+import hashlib
 import json
 import os
 import shutil
@@ -35,6 +36,32 @@ def test_vektor(v):
     kod, cikti = cagir(json.dumps(v["input"], ensure_ascii=False).encode("utf-8"))
     assert kod == v["expected_exit"]
     assert cikti == kanonik(v["expected"])
+
+
+def test_vektor_arsiv_kimlikleri():
+    satirlar = [json.loads(s) for s in (KOK / "assets" / "arsiv.jsonl").read_text("utf-8").splitlines() if s]
+    kayitlar = {(s["kimlik"], s["ozet"]["tur"], s["ozet"]["sha256"]) for s in satirlar}
+
+    def denetle(plan):
+        if "baslangic" in plan:
+            return
+        adim = plan["adim"]
+        tur, ozet = (("zip", adim["archive_sha256"]) if "archive_sha256" in adim
+                     else ("manifest", adim["manifest_sha256"]))
+        assert (f'{adim["paket"]}@{adim["surum"]}', tur, ozet) in kayitlar
+        for girdi in adim["girdiler"].values():
+            denetle(girdi)
+
+    for v in VEKTORLER:
+        for aday in v["expected"].get("result", {}).get("adaylar", []):
+            denetle(aday["plan"])
+
+
+def test_bagimsiz_kaynak_ozeti():
+    ozet = hashlib.sha256((KOK / "tests" / "oracle" / "elle-hesap.md").read_bytes()).hexdigest()
+    for v in VEKTORLER:
+        if v["oracle"]["kind"] == "independent":
+            assert v["oracle"]["sha256"] == ozet
 
 
 ILK = next(v for v in VEKTORLER if v["case"] == "typical")
