@@ -1,0 +1,3175 @@
+{
+  "schema_version": 1,
+  "source_sha256": "74d9b6fbeb2ed5b464f9ae56304931d36dd4e2000c393df28f9579436535091c",
+  "methods": [
+    {
+      "bindings": {
+        "compute.01": "local.compute.01"
+      },
+      "dependencies": {
+        "compute.01": []
+      },
+      "goals": [
+        "compute.01"
+      ],
+      "layers": [
+        [
+          "compute.01"
+        ]
+      ],
+      "order": [
+        "compute.01"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.01": "local.compute.01",
+        "compute.02": "local.compute.02",
+        "compute.03": "local.compute.03",
+        "compute.04": "local.compute.04",
+        "compute.05": "local.compute.05",
+        "compute.06": "local.compute.06",
+        "compute.07": "local.compute.07",
+        "compute.08": "local.compute.08",
+        "compute.09": "local.compute.09"
+      },
+      "dependencies": {
+        "compute.01": [],
+        "compute.02": [],
+        "compute.03": [],
+        "compute.04": [],
+        "compute.05": [],
+        "compute.06": [],
+        "compute.07": [],
+        "compute.08": [],
+        "compute.09": []
+      },
+      "goals": [
+        "compute.01",
+        "compute.02",
+        "compute.03",
+        "compute.04",
+        "compute.05",
+        "compute.06",
+        "compute.07",
+        "compute.08",
+        "compute.09"
+      ],
+      "layers": [
+        [
+          "compute.01",
+          "compute.02",
+          "compute.03",
+          "compute.04",
+          "compute.05",
+          "compute.06",
+          "compute.07",
+          "compute.08",
+          "compute.09"
+        ]
+      ],
+      "order": [
+        "compute.01",
+        "compute.02",
+        "compute.03",
+        "compute.04",
+        "compute.05",
+        "compute.06",
+        "compute.07",
+        "compute.08",
+        "compute.09"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.01": "local.compute.01",
+        "compute.02": "local.compute.02",
+        "compute.03": "local.compute.03",
+        "compute.06": "local.compute.06",
+        "compute.07": "local.compute.07",
+        "compute.08": "local.compute.08",
+        "compute.09": "local.compute.09",
+        "continuity.01": "local.continuity.01",
+        "continuity.02": "local.continuity.02",
+        "continuity.03": "local.continuity.03",
+        "continuity.04": "local.continuity.04",
+        "continuity.05": "local.continuity.05",
+        "continuity.06": "local.continuity.06",
+        "continuity.07": "local.continuity.07",
+        "data.01": "local.data.01",
+        "data.02": "local.data.02",
+        "data.03": "local.data.03",
+        "data.04": "local.data.04",
+        "data.06": "local.data.06",
+        "data.07": "local.data.07",
+        "data.08": "local.data.08",
+        "data.09": "local.data.09",
+        "data.10": "local.data.10",
+        "data.11": "local.data.11",
+        "database.01": "local.database.01",
+        "database.02": "local.database.02",
+        "database.04": "local.database.04",
+        "database.05": "local.database.05",
+        "database.06": "local.database.06",
+        "database.07": "local.database.07",
+        "database.08": "local.database.08",
+        "database.09": "local.database.09",
+        "deployment.01": "local.deployment.01",
+        "deployment.02": "local.deployment.02",
+        "deployment.03": "local.deployment.03",
+        "deployment.04": "local.deployment.04",
+        "deployment.05": "local.deployment.05",
+        "deployment.06": "local.deployment.06",
+        "deployment.07": "local.deployment.07",
+        "deployment.08": "local.deployment.08",
+        "deployment.09": "local.deployment.09",
+        "deployment.10": "local.deployment.10",
+        "deployment.11": "local.deployment.11",
+        "economics.01": "local.economics.01",
+        "economics.02": "local.economics.02",
+        "economics.04": "local.economics.04",
+        "economics.05": "local.economics.05",
+        "economics.06": "local.economics.06",
+        "economics.07": "local.economics.07",
+        "economics.08": "local.economics.08",
+        "integration.01": "local.integration.01",
+        "integration.02": "local.integration.02",
+        "integration.03": "local.integration.03",
+        "integration.04": "local.integration.04",
+        "integration.05": "local.integration.05",
+        "integration.06": "local.integration.06",
+        "integration.07": "local.integration.07",
+        "integration.08": "local.integration.08",
+        "integration.09": "local.integration.09",
+        "integration.10": "local.integration.10",
+        "integration.11": "local.integration.11",
+        "monitoring.01": "local.monitoring.01",
+        "monitoring.02": "local.monitoring.02",
+        "monitoring.03": "local.monitoring.03",
+        "monitoring.04": "local.monitoring.04",
+        "monitoring.05": "local.monitoring.05",
+        "monitoring.06": "local.monitoring.06",
+        "monitoring.07": "local.monitoring.07",
+        "monitoring.08": "local.monitoring.08",
+        "monitoring.09": "local.monitoring.09",
+        "monitoring.10": "local.monitoring.10",
+        "network.01": "local.network.01",
+        "network.02": "local.network.02",
+        "network.03": "local.network.03",
+        "network.04": "local.network.04",
+        "network.05": "local.network.05",
+        "network.06": "local.network.06",
+        "network.07": "local.network.07",
+        "network.08": "local.network.08",
+        "network.09": "local.network.09",
+        "network.10": "local.network.10",
+        "security.01": "local.security.01",
+        "security.02": "local.security.02",
+        "security.03": "local.security.03",
+        "security.04": "local.security.04",
+        "security.05": "local.security.05",
+        "security.06": "local.security.06",
+        "security.07": "local.security.07",
+        "security.08": "local.security.08",
+        "security.10": "local.security.10",
+        "storage.01": "local.storage.01",
+        "storage.02": "local.storage.02",
+        "storage.03": "local.storage.03",
+        "storage.04": "local.storage.04",
+        "storage.05": "local.storage.05",
+        "storage.06": "local.storage.06",
+        "storage.07": "local.storage.07",
+        "storage.08": "local.storage.08",
+        "storage.09": "local.storage.09"
+      },
+      "dependencies": {
+        "compute.01": [],
+        "compute.02": [],
+        "compute.03": [],
+        "compute.06": [],
+        "compute.07": [],
+        "compute.08": [],
+        "compute.09": [],
+        "continuity.01": [],
+        "continuity.02": [],
+        "continuity.03": [],
+        "continuity.04": [],
+        "continuity.05": [],
+        "continuity.06": [],
+        "continuity.07": [],
+        "data.01": [],
+        "data.02": [],
+        "data.03": [],
+        "data.04": [],
+        "data.06": [],
+        "data.07": [],
+        "data.08": [],
+        "data.09": [],
+        "data.10": [],
+        "data.11": [],
+        "database.01": [],
+        "database.02": [],
+        "database.04": [],
+        "database.05": [],
+        "database.06": [],
+        "database.07": [],
+        "database.08": [],
+        "database.09": [],
+        "deployment.01": [],
+        "deployment.02": [],
+        "deployment.03": [],
+        "deployment.04": [],
+        "deployment.05": [],
+        "deployment.06": [],
+        "deployment.07": [],
+        "deployment.08": [],
+        "deployment.09": [],
+        "deployment.10": [],
+        "deployment.11": [],
+        "economics.01": [],
+        "economics.02": [],
+        "economics.04": [],
+        "economics.05": [],
+        "economics.06": [],
+        "economics.07": [],
+        "economics.08": [],
+        "integration.01": [],
+        "integration.02": [],
+        "integration.03": [],
+        "integration.04": [],
+        "integration.05": [],
+        "integration.06": [],
+        "integration.07": [],
+        "integration.08": [],
+        "integration.09": [],
+        "integration.10": [],
+        "integration.11": [],
+        "monitoring.01": [],
+        "monitoring.02": [],
+        "monitoring.03": [],
+        "monitoring.04": [],
+        "monitoring.05": [],
+        "monitoring.06": [],
+        "monitoring.07": [],
+        "monitoring.08": [],
+        "monitoring.09": [],
+        "monitoring.10": [],
+        "network.01": [],
+        "network.02": [],
+        "network.03": [],
+        "network.04": [],
+        "network.05": [],
+        "network.06": [],
+        "network.07": [],
+        "network.08": [],
+        "network.09": [],
+        "network.10": [],
+        "security.01": [],
+        "security.02": [],
+        "security.03": [],
+        "security.04": [],
+        "security.05": [],
+        "security.06": [],
+        "security.07": [],
+        "security.08": [],
+        "security.10": [],
+        "storage.01": [],
+        "storage.02": [],
+        "storage.03": [],
+        "storage.04": [],
+        "storage.05": [],
+        "storage.06": [],
+        "storage.07": [],
+        "storage.08": [],
+        "storage.09": []
+      },
+      "goals": [
+        "compute.01",
+        "compute.02",
+        "compute.03",
+        "compute.06",
+        "compute.07",
+        "compute.08",
+        "compute.09",
+        "continuity.01",
+        "continuity.02",
+        "continuity.03",
+        "continuity.04",
+        "continuity.05",
+        "continuity.06",
+        "continuity.07",
+        "data.01",
+        "data.02",
+        "data.03",
+        "data.04",
+        "data.06",
+        "data.07",
+        "data.08",
+        "data.09",
+        "data.10",
+        "data.11",
+        "database.01",
+        "database.02",
+        "database.04",
+        "database.05",
+        "database.06",
+        "database.07",
+        "database.08",
+        "database.09",
+        "deployment.01",
+        "deployment.02",
+        "deployment.03",
+        "deployment.04",
+        "deployment.05",
+        "deployment.06",
+        "deployment.07",
+        "deployment.08",
+        "deployment.09",
+        "deployment.10",
+        "deployment.11",
+        "economics.01",
+        "economics.02",
+        "economics.04",
+        "economics.05",
+        "economics.06",
+        "economics.07",
+        "economics.08",
+        "integration.01",
+        "integration.02",
+        "integration.03",
+        "integration.04",
+        "integration.05",
+        "integration.06",
+        "integration.07",
+        "integration.08",
+        "integration.09",
+        "integration.10",
+        "integration.11",
+        "monitoring.01",
+        "monitoring.02",
+        "monitoring.03",
+        "monitoring.04",
+        "monitoring.05",
+        "monitoring.06",
+        "monitoring.07",
+        "monitoring.08",
+        "monitoring.09",
+        "monitoring.10",
+        "network.01",
+        "network.02",
+        "network.03",
+        "network.04",
+        "network.05",
+        "network.06",
+        "network.07",
+        "network.08",
+        "network.09",
+        "network.10",
+        "security.01",
+        "security.02",
+        "security.03",
+        "security.04",
+        "security.05",
+        "security.06",
+        "security.07",
+        "security.08",
+        "security.10",
+        "storage.01",
+        "storage.02",
+        "storage.03",
+        "storage.04",
+        "storage.05",
+        "storage.06",
+        "storage.07",
+        "storage.08",
+        "storage.09"
+      ],
+      "layers": [
+        [
+          "compute.01",
+          "compute.02",
+          "compute.03",
+          "compute.06",
+          "compute.07",
+          "compute.08",
+          "compute.09",
+          "continuity.01",
+          "continuity.02",
+          "continuity.03",
+          "continuity.04",
+          "continuity.05",
+          "continuity.06",
+          "continuity.07",
+          "data.01",
+          "data.02",
+          "data.03",
+          "data.04",
+          "data.06",
+          "data.07",
+          "data.08",
+          "data.09",
+          "data.10",
+          "data.11",
+          "database.01",
+          "database.02",
+          "database.04",
+          "database.05",
+          "database.06",
+          "database.07",
+          "database.08",
+          "database.09",
+          "deployment.01",
+          "deployment.02",
+          "deployment.03",
+          "deployment.04",
+          "deployment.05",
+          "deployment.06",
+          "deployment.07",
+          "deployment.08",
+          "deployment.09",
+          "deployment.10",
+          "deployment.11",
+          "economics.01",
+          "economics.02",
+          "economics.04",
+          "economics.05",
+          "economics.06",
+          "economics.07",
+          "economics.08",
+          "integration.01",
+          "integration.02",
+          "integration.03",
+          "integration.04",
+          "integration.05",
+          "integration.06",
+          "integration.07",
+          "integration.08",
+          "integration.09",
+          "integration.10",
+          "integration.11",
+          "monitoring.01",
+          "monitoring.02",
+          "monitoring.03",
+          "monitoring.04",
+          "monitoring.05",
+          "monitoring.06",
+          "monitoring.07",
+          "monitoring.08",
+          "monitoring.09",
+          "monitoring.10",
+          "network.01",
+          "network.02",
+          "network.03",
+          "network.04",
+          "network.05",
+          "network.06",
+          "network.07",
+          "network.08",
+          "network.09",
+          "network.10",
+          "security.01",
+          "security.02",
+          "security.03",
+          "security.04",
+          "security.05",
+          "security.06",
+          "security.07",
+          "security.08",
+          "security.10",
+          "storage.01",
+          "storage.02",
+          "storage.03",
+          "storage.04",
+          "storage.05",
+          "storage.06",
+          "storage.07",
+          "storage.08",
+          "storage.09"
+        ]
+      ],
+      "order": [
+        "compute.01",
+        "compute.02",
+        "compute.03",
+        "compute.06",
+        "compute.07",
+        "compute.08",
+        "compute.09",
+        "continuity.01",
+        "continuity.02",
+        "continuity.03",
+        "continuity.04",
+        "continuity.05",
+        "continuity.06",
+        "continuity.07",
+        "data.01",
+        "data.02",
+        "data.03",
+        "data.04",
+        "data.06",
+        "data.07",
+        "data.08",
+        "data.09",
+        "data.10",
+        "data.11",
+        "database.01",
+        "database.02",
+        "database.04",
+        "database.05",
+        "database.06",
+        "database.07",
+        "database.08",
+        "database.09",
+        "deployment.01",
+        "deployment.02",
+        "deployment.03",
+        "deployment.04",
+        "deployment.05",
+        "deployment.06",
+        "deployment.07",
+        "deployment.08",
+        "deployment.09",
+        "deployment.10",
+        "deployment.11",
+        "economics.01",
+        "economics.02",
+        "economics.04",
+        "economics.05",
+        "economics.06",
+        "economics.07",
+        "economics.08",
+        "integration.01",
+        "integration.02",
+        "integration.03",
+        "integration.04",
+        "integration.05",
+        "integration.06",
+        "integration.07",
+        "integration.08",
+        "integration.09",
+        "integration.10",
+        "integration.11",
+        "monitoring.01",
+        "monitoring.02",
+        "monitoring.03",
+        "monitoring.04",
+        "monitoring.05",
+        "monitoring.06",
+        "monitoring.07",
+        "monitoring.08",
+        "monitoring.09",
+        "monitoring.10",
+        "network.01",
+        "network.02",
+        "network.03",
+        "network.04",
+        "network.05",
+        "network.06",
+        "network.07",
+        "network.08",
+        "network.09",
+        "network.10",
+        "security.01",
+        "security.02",
+        "security.03",
+        "security.04",
+        "security.05",
+        "security.06",
+        "security.07",
+        "security.08",
+        "security.10",
+        "storage.01",
+        "storage.02",
+        "storage.03",
+        "storage.04",
+        "storage.05",
+        "storage.06",
+        "storage.07",
+        "storage.08",
+        "storage.09"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.02": "local.compute.02"
+      },
+      "dependencies": {
+        "compute.02": []
+      },
+      "goals": [
+        "compute.02"
+      ],
+      "layers": [
+        [
+          "compute.02"
+        ]
+      ],
+      "order": [
+        "compute.02"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.03": "local.compute.03"
+      },
+      "dependencies": {
+        "compute.03": []
+      },
+      "goals": [
+        "compute.03"
+      ],
+      "layers": [
+        [
+          "compute.03"
+        ]
+      ],
+      "order": [
+        "compute.03"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.04": "local.compute.04"
+      },
+      "dependencies": {
+        "compute.04": []
+      },
+      "goals": [
+        "compute.04"
+      ],
+      "layers": [
+        [
+          "compute.04"
+        ]
+      ],
+      "order": [
+        "compute.04"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.04": "local.compute.04",
+        "compute.05": "local.compute.05",
+        "security.09": "local.security.09"
+      },
+      "dependencies": {
+        "compute.04": [],
+        "compute.05": [],
+        "security.09": []
+      },
+      "goals": [
+        "compute.04",
+        "compute.05",
+        "security.09"
+      ],
+      "layers": [
+        [
+          "compute.04",
+          "compute.05",
+          "security.09"
+        ]
+      ],
+      "order": [
+        "compute.04",
+        "compute.05",
+        "security.09"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.05": "local.compute.05"
+      },
+      "dependencies": {
+        "compute.05": []
+      },
+      "goals": [
+        "compute.05"
+      ],
+      "layers": [
+        [
+          "compute.05"
+        ]
+      ],
+      "order": [
+        "compute.05"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.06": "local.compute.06"
+      },
+      "dependencies": {
+        "compute.06": []
+      },
+      "goals": [
+        "compute.06"
+      ],
+      "layers": [
+        [
+          "compute.06"
+        ]
+      ],
+      "order": [
+        "compute.06"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.07": "local.compute.07"
+      },
+      "dependencies": {
+        "compute.07": []
+      },
+      "goals": [
+        "compute.07"
+      ],
+      "layers": [
+        [
+          "compute.07"
+        ]
+      ],
+      "order": [
+        "compute.07"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.07": "local.compute.07",
+        "data.02": "local.data.02",
+        "database.01": "local.database.01"
+      },
+      "dependencies": {
+        "compute.07": [],
+        "data.02": [],
+        "database.01": []
+      },
+      "goals": [
+        "compute.07",
+        "data.02",
+        "database.01"
+      ],
+      "layers": [
+        [
+          "compute.07",
+          "data.02",
+          "database.01"
+        ]
+      ],
+      "order": [
+        "compute.07",
+        "data.02",
+        "database.01"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.08": "local.compute.08"
+      },
+      "dependencies": {
+        "compute.08": []
+      },
+      "goals": [
+        "compute.08"
+      ],
+      "layers": [
+        [
+          "compute.08"
+        ]
+      ],
+      "order": [
+        "compute.08"
+      ]
+    },
+    {
+      "bindings": {
+        "compute.09": "local.compute.09"
+      },
+      "dependencies": {
+        "compute.09": []
+      },
+      "goals": [
+        "compute.09"
+      ],
+      "layers": [
+        [
+          "compute.09"
+        ]
+      ],
+      "order": [
+        "compute.09"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.01": "local.continuity.01"
+      },
+      "dependencies": {
+        "continuity.01": []
+      },
+      "goals": [
+        "continuity.01"
+      ],
+      "layers": [
+        [
+          "continuity.01"
+        ]
+      ],
+      "order": [
+        "continuity.01"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.01": "local.continuity.01",
+        "continuity.02": "local.continuity.02",
+        "continuity.03": "local.continuity.03",
+        "continuity.04": "local.continuity.04",
+        "continuity.05": "local.continuity.05",
+        "continuity.06": "local.continuity.06",
+        "continuity.07": "local.continuity.07"
+      },
+      "dependencies": {
+        "continuity.01": [],
+        "continuity.02": [],
+        "continuity.03": [],
+        "continuity.04": [],
+        "continuity.05": [],
+        "continuity.06": [],
+        "continuity.07": []
+      },
+      "goals": [
+        "continuity.01",
+        "continuity.02",
+        "continuity.03",
+        "continuity.04",
+        "continuity.05",
+        "continuity.06",
+        "continuity.07"
+      ],
+      "layers": [
+        [
+          "continuity.01",
+          "continuity.02",
+          "continuity.03",
+          "continuity.04",
+          "continuity.05",
+          "continuity.06",
+          "continuity.07"
+        ]
+      ],
+      "order": [
+        "continuity.01",
+        "continuity.02",
+        "continuity.03",
+        "continuity.04",
+        "continuity.05",
+        "continuity.06",
+        "continuity.07"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.02": "local.continuity.02"
+      },
+      "dependencies": {
+        "continuity.02": []
+      },
+      "goals": [
+        "continuity.02"
+      ],
+      "layers": [
+        [
+          "continuity.02"
+        ]
+      ],
+      "order": [
+        "continuity.02"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.03": "local.continuity.03"
+      },
+      "dependencies": {
+        "continuity.03": []
+      },
+      "goals": [
+        "continuity.03"
+      ],
+      "layers": [
+        [
+          "continuity.03"
+        ]
+      ],
+      "order": [
+        "continuity.03"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.04": "local.continuity.04"
+      },
+      "dependencies": {
+        "continuity.04": []
+      },
+      "goals": [
+        "continuity.04"
+      ],
+      "layers": [
+        [
+          "continuity.04"
+        ]
+      ],
+      "order": [
+        "continuity.04"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.05": "local.continuity.05"
+      },
+      "dependencies": {
+        "continuity.05": []
+      },
+      "goals": [
+        "continuity.05"
+      ],
+      "layers": [
+        [
+          "continuity.05"
+        ]
+      ],
+      "order": [
+        "continuity.05"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.06": "local.continuity.06"
+      },
+      "dependencies": {
+        "continuity.06": []
+      },
+      "goals": [
+        "continuity.06"
+      ],
+      "layers": [
+        [
+          "continuity.06"
+        ]
+      ],
+      "order": [
+        "continuity.06"
+      ]
+    },
+    {
+      "bindings": {
+        "continuity.07": "local.continuity.07"
+      },
+      "dependencies": {
+        "continuity.07": []
+      },
+      "goals": [
+        "continuity.07"
+      ],
+      "layers": [
+        [
+          "continuity.07"
+        ]
+      ],
+      "order": [
+        "continuity.07"
+      ]
+    },
+    {
+      "bindings": {
+        "data.01": "local.data.01"
+      },
+      "dependencies": {
+        "data.01": []
+      },
+      "goals": [
+        "data.01"
+      ],
+      "layers": [
+        [
+          "data.01"
+        ]
+      ],
+      "order": [
+        "data.01"
+      ]
+    },
+    {
+      "bindings": {
+        "data.01": "local.data.01",
+        "data.02": "local.data.02",
+        "data.03": "local.data.03",
+        "data.04": "local.data.04",
+        "data.06": "local.data.06",
+        "data.07": "local.data.07",
+        "data.08": "local.data.08",
+        "data.09": "local.data.09",
+        "data.10": "local.data.10",
+        "data.11": "local.data.11"
+      },
+      "dependencies": {
+        "data.01": [],
+        "data.02": [],
+        "data.03": [],
+        "data.04": [],
+        "data.06": [],
+        "data.07": [],
+        "data.08": [],
+        "data.09": [],
+        "data.10": [],
+        "data.11": []
+      },
+      "goals": [
+        "data.01",
+        "data.02",
+        "data.03",
+        "data.04",
+        "data.06",
+        "data.07",
+        "data.08",
+        "data.09",
+        "data.10",
+        "data.11"
+      ],
+      "layers": [
+        [
+          "data.01",
+          "data.02",
+          "data.03",
+          "data.04",
+          "data.06",
+          "data.07",
+          "data.08",
+          "data.09",
+          "data.10",
+          "data.11"
+        ]
+      ],
+      "order": [
+        "data.01",
+        "data.02",
+        "data.03",
+        "data.04",
+        "data.06",
+        "data.07",
+        "data.08",
+        "data.09",
+        "data.10",
+        "data.11"
+      ]
+    },
+    {
+      "bindings": {
+        "data.02": "local.data.02"
+      },
+      "dependencies": {
+        "data.02": []
+      },
+      "goals": [
+        "data.02"
+      ],
+      "layers": [
+        [
+          "data.02"
+        ]
+      ],
+      "order": [
+        "data.02"
+      ]
+    },
+    {
+      "bindings": {
+        "data.03": "local.data.03"
+      },
+      "dependencies": {
+        "data.03": []
+      },
+      "goals": [
+        "data.03"
+      ],
+      "layers": [
+        [
+          "data.03"
+        ]
+      ],
+      "order": [
+        "data.03"
+      ]
+    },
+    {
+      "bindings": {
+        "data.04": "local.data.04"
+      },
+      "dependencies": {
+        "data.04": []
+      },
+      "goals": [
+        "data.04"
+      ],
+      "layers": [
+        [
+          "data.04"
+        ]
+      ],
+      "order": [
+        "data.04"
+      ]
+    },
+    {
+      "bindings": {
+        "data.06": "local.data.06"
+      },
+      "dependencies": {
+        "data.06": []
+      },
+      "goals": [
+        "data.06"
+      ],
+      "layers": [
+        [
+          "data.06"
+        ]
+      ],
+      "order": [
+        "data.06"
+      ]
+    },
+    {
+      "bindings": {
+        "data.07": "local.data.07"
+      },
+      "dependencies": {
+        "data.07": []
+      },
+      "goals": [
+        "data.07"
+      ],
+      "layers": [
+        [
+          "data.07"
+        ]
+      ],
+      "order": [
+        "data.07"
+      ]
+    },
+    {
+      "bindings": {
+        "data.08": "local.data.08"
+      },
+      "dependencies": {
+        "data.08": []
+      },
+      "goals": [
+        "data.08"
+      ],
+      "layers": [
+        [
+          "data.08"
+        ]
+      ],
+      "order": [
+        "data.08"
+      ]
+    },
+    {
+      "bindings": {
+        "data.09": "local.data.09"
+      },
+      "dependencies": {
+        "data.09": []
+      },
+      "goals": [
+        "data.09"
+      ],
+      "layers": [
+        [
+          "data.09"
+        ]
+      ],
+      "order": [
+        "data.09"
+      ]
+    },
+    {
+      "bindings": {
+        "data.10": "local.data.10"
+      },
+      "dependencies": {
+        "data.10": []
+      },
+      "goals": [
+        "data.10"
+      ],
+      "layers": [
+        [
+          "data.10"
+        ]
+      ],
+      "order": [
+        "data.10"
+      ]
+    },
+    {
+      "bindings": {
+        "data.11": "local.data.11"
+      },
+      "dependencies": {
+        "data.11": []
+      },
+      "goals": [
+        "data.11"
+      ],
+      "layers": [
+        [
+          "data.11"
+        ]
+      ],
+      "order": [
+        "data.11"
+      ]
+    },
+    {
+      "bindings": {
+        "database.01": "local.database.01"
+      },
+      "dependencies": {
+        "database.01": []
+      },
+      "goals": [
+        "database.01"
+      ],
+      "layers": [
+        [
+          "database.01"
+        ]
+      ],
+      "order": [
+        "database.01"
+      ]
+    },
+    {
+      "bindings": {
+        "database.01": "local.database.01",
+        "database.02": "local.database.02",
+        "database.04": "local.database.04",
+        "database.05": "local.database.05",
+        "database.06": "local.database.06",
+        "database.07": "local.database.07",
+        "database.08": "local.database.08",
+        "database.09": "local.database.09"
+      },
+      "dependencies": {
+        "database.01": [],
+        "database.02": [],
+        "database.04": [],
+        "database.05": [],
+        "database.06": [],
+        "database.07": [],
+        "database.08": [],
+        "database.09": []
+      },
+      "goals": [
+        "database.01",
+        "database.02",
+        "database.04",
+        "database.05",
+        "database.06",
+        "database.07",
+        "database.08",
+        "database.09"
+      ],
+      "layers": [
+        [
+          "database.01",
+          "database.02",
+          "database.04",
+          "database.05",
+          "database.06",
+          "database.07",
+          "database.08",
+          "database.09"
+        ]
+      ],
+      "order": [
+        "database.01",
+        "database.02",
+        "database.04",
+        "database.05",
+        "database.06",
+        "database.07",
+        "database.08",
+        "database.09"
+      ]
+    },
+    {
+      "bindings": {
+        "database.02": "local.database.02"
+      },
+      "dependencies": {
+        "database.02": []
+      },
+      "goals": [
+        "database.02"
+      ],
+      "layers": [
+        [
+          "database.02"
+        ]
+      ],
+      "order": [
+        "database.02"
+      ]
+    },
+    {
+      "bindings": {
+        "database.04": "local.database.04"
+      },
+      "dependencies": {
+        "database.04": []
+      },
+      "goals": [
+        "database.04"
+      ],
+      "layers": [
+        [
+          "database.04"
+        ]
+      ],
+      "order": [
+        "database.04"
+      ]
+    },
+    {
+      "bindings": {
+        "database.05": "local.database.05"
+      },
+      "dependencies": {
+        "database.05": []
+      },
+      "goals": [
+        "database.05"
+      ],
+      "layers": [
+        [
+          "database.05"
+        ]
+      ],
+      "order": [
+        "database.05"
+      ]
+    },
+    {
+      "bindings": {
+        "database.06": "local.database.06"
+      },
+      "dependencies": {
+        "database.06": []
+      },
+      "goals": [
+        "database.06"
+      ],
+      "layers": [
+        [
+          "database.06"
+        ]
+      ],
+      "order": [
+        "database.06"
+      ]
+    },
+    {
+      "bindings": {
+        "database.07": "local.database.07"
+      },
+      "dependencies": {
+        "database.07": []
+      },
+      "goals": [
+        "database.07"
+      ],
+      "layers": [
+        [
+          "database.07"
+        ]
+      ],
+      "order": [
+        "database.07"
+      ]
+    },
+    {
+      "bindings": {
+        "database.08": "local.database.08"
+      },
+      "dependencies": {
+        "database.08": []
+      },
+      "goals": [
+        "database.08"
+      ],
+      "layers": [
+        [
+          "database.08"
+        ]
+      ],
+      "order": [
+        "database.08"
+      ]
+    },
+    {
+      "bindings": {
+        "database.09": "local.database.09"
+      },
+      "dependencies": {
+        "database.09": []
+      },
+      "goals": [
+        "database.09"
+      ],
+      "layers": [
+        [
+          "database.09"
+        ]
+      ],
+      "order": [
+        "database.09"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.01": "local.deployment.01"
+      },
+      "dependencies": {
+        "deployment.01": []
+      },
+      "goals": [
+        "deployment.01"
+      ],
+      "layers": [
+        [
+          "deployment.01"
+        ]
+      ],
+      "order": [
+        "deployment.01"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.01": "local.deployment.01",
+        "deployment.02": "local.deployment.02",
+        "deployment.03": "local.deployment.03",
+        "deployment.04": "local.deployment.04",
+        "deployment.05": "local.deployment.05",
+        "deployment.06": "local.deployment.06",
+        "deployment.07": "local.deployment.07",
+        "deployment.08": "local.deployment.08",
+        "deployment.09": "local.deployment.09",
+        "deployment.10": "local.deployment.10",
+        "deployment.11": "local.deployment.11"
+      },
+      "dependencies": {
+        "deployment.01": [],
+        "deployment.02": [],
+        "deployment.03": [],
+        "deployment.04": [],
+        "deployment.05": [],
+        "deployment.06": [],
+        "deployment.07": [],
+        "deployment.08": [],
+        "deployment.09": [],
+        "deployment.10": [],
+        "deployment.11": []
+      },
+      "goals": [
+        "deployment.01",
+        "deployment.02",
+        "deployment.03",
+        "deployment.04",
+        "deployment.05",
+        "deployment.06",
+        "deployment.07",
+        "deployment.08",
+        "deployment.09",
+        "deployment.10",
+        "deployment.11"
+      ],
+      "layers": [
+        [
+          "deployment.01",
+          "deployment.02",
+          "deployment.03",
+          "deployment.04",
+          "deployment.05",
+          "deployment.06",
+          "deployment.07",
+          "deployment.08",
+          "deployment.09",
+          "deployment.10",
+          "deployment.11"
+        ]
+      ],
+      "order": [
+        "deployment.01",
+        "deployment.02",
+        "deployment.03",
+        "deployment.04",
+        "deployment.05",
+        "deployment.06",
+        "deployment.07",
+        "deployment.08",
+        "deployment.09",
+        "deployment.10",
+        "deployment.11"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.02": "local.deployment.02"
+      },
+      "dependencies": {
+        "deployment.02": []
+      },
+      "goals": [
+        "deployment.02"
+      ],
+      "layers": [
+        [
+          "deployment.02"
+        ]
+      ],
+      "order": [
+        "deployment.02"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.03": "local.deployment.03"
+      },
+      "dependencies": {
+        "deployment.03": []
+      },
+      "goals": [
+        "deployment.03"
+      ],
+      "layers": [
+        [
+          "deployment.03"
+        ]
+      ],
+      "order": [
+        "deployment.03"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.04": "local.deployment.04"
+      },
+      "dependencies": {
+        "deployment.04": []
+      },
+      "goals": [
+        "deployment.04"
+      ],
+      "layers": [
+        [
+          "deployment.04"
+        ]
+      ],
+      "order": [
+        "deployment.04"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.05": "local.deployment.05"
+      },
+      "dependencies": {
+        "deployment.05": []
+      },
+      "goals": [
+        "deployment.05"
+      ],
+      "layers": [
+        [
+          "deployment.05"
+        ]
+      ],
+      "order": [
+        "deployment.05"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.06": "local.deployment.06"
+      },
+      "dependencies": {
+        "deployment.06": []
+      },
+      "goals": [
+        "deployment.06"
+      ],
+      "layers": [
+        [
+          "deployment.06"
+        ]
+      ],
+      "order": [
+        "deployment.06"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.07": "local.deployment.07"
+      },
+      "dependencies": {
+        "deployment.07": []
+      },
+      "goals": [
+        "deployment.07"
+      ],
+      "layers": [
+        [
+          "deployment.07"
+        ]
+      ],
+      "order": [
+        "deployment.07"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.08": "local.deployment.08"
+      },
+      "dependencies": {
+        "deployment.08": []
+      },
+      "goals": [
+        "deployment.08"
+      ],
+      "layers": [
+        [
+          "deployment.08"
+        ]
+      ],
+      "order": [
+        "deployment.08"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.09": "local.deployment.09"
+      },
+      "dependencies": {
+        "deployment.09": []
+      },
+      "goals": [
+        "deployment.09"
+      ],
+      "layers": [
+        [
+          "deployment.09"
+        ]
+      ],
+      "order": [
+        "deployment.09"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.10": "local.deployment.10"
+      },
+      "dependencies": {
+        "deployment.10": []
+      },
+      "goals": [
+        "deployment.10"
+      ],
+      "layers": [
+        [
+          "deployment.10"
+        ]
+      ],
+      "order": [
+        "deployment.10"
+      ]
+    },
+    {
+      "bindings": {
+        "deployment.11": "local.deployment.11"
+      },
+      "dependencies": {
+        "deployment.11": []
+      },
+      "goals": [
+        "deployment.11"
+      ],
+      "layers": [
+        [
+          "deployment.11"
+        ]
+      ],
+      "order": [
+        "deployment.11"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.01": "local.economics.01"
+      },
+      "dependencies": {
+        "economics.01": []
+      },
+      "goals": [
+        "economics.01"
+      ],
+      "layers": [
+        [
+          "economics.01"
+        ]
+      ],
+      "order": [
+        "economics.01"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.01": "local.economics.01",
+        "economics.02": "local.economics.02",
+        "economics.04": "local.economics.04",
+        "economics.05": "local.economics.05",
+        "economics.06": "local.economics.06",
+        "economics.07": "local.economics.07",
+        "economics.08": "local.economics.08"
+      },
+      "dependencies": {
+        "economics.01": [],
+        "economics.02": [],
+        "economics.04": [],
+        "economics.05": [],
+        "economics.06": [],
+        "economics.07": [],
+        "economics.08": []
+      },
+      "goals": [
+        "economics.01",
+        "economics.02",
+        "economics.04",
+        "economics.05",
+        "economics.06",
+        "economics.07",
+        "economics.08"
+      ],
+      "layers": [
+        [
+          "economics.01",
+          "economics.02",
+          "economics.04",
+          "economics.05",
+          "economics.06",
+          "economics.07",
+          "economics.08"
+        ]
+      ],
+      "order": [
+        "economics.01",
+        "economics.02",
+        "economics.04",
+        "economics.05",
+        "economics.06",
+        "economics.07",
+        "economics.08"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.02": "local.economics.02"
+      },
+      "dependencies": {
+        "economics.02": []
+      },
+      "goals": [
+        "economics.02"
+      ],
+      "layers": [
+        [
+          "economics.02"
+        ]
+      ],
+      "order": [
+        "economics.02"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.04": "local.economics.04"
+      },
+      "dependencies": {
+        "economics.04": []
+      },
+      "goals": [
+        "economics.04"
+      ],
+      "layers": [
+        [
+          "economics.04"
+        ]
+      ],
+      "order": [
+        "economics.04"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.05": "local.economics.05"
+      },
+      "dependencies": {
+        "economics.05": []
+      },
+      "goals": [
+        "economics.05"
+      ],
+      "layers": [
+        [
+          "economics.05"
+        ]
+      ],
+      "order": [
+        "economics.05"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.06": "local.economics.06"
+      },
+      "dependencies": {
+        "economics.06": []
+      },
+      "goals": [
+        "economics.06"
+      ],
+      "layers": [
+        [
+          "economics.06"
+        ]
+      ],
+      "order": [
+        "economics.06"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.07": "local.economics.07"
+      },
+      "dependencies": {
+        "economics.07": []
+      },
+      "goals": [
+        "economics.07"
+      ],
+      "layers": [
+        [
+          "economics.07"
+        ]
+      ],
+      "order": [
+        "economics.07"
+      ]
+    },
+    {
+      "bindings": {
+        "economics.08": "local.economics.08"
+      },
+      "dependencies": {
+        "economics.08": []
+      },
+      "goals": [
+        "economics.08"
+      ],
+      "layers": [
+        [
+          "economics.08"
+        ]
+      ],
+      "order": [
+        "economics.08"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.01": "local.integration.01"
+      },
+      "dependencies": {
+        "integration.01": []
+      },
+      "goals": [
+        "integration.01"
+      ],
+      "layers": [
+        [
+          "integration.01"
+        ]
+      ],
+      "order": [
+        "integration.01"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.01": "local.integration.01",
+        "integration.02": "local.integration.02",
+        "integration.03": "local.integration.03",
+        "integration.04": "local.integration.04",
+        "integration.05": "local.integration.05",
+        "integration.06": "local.integration.06",
+        "integration.07": "local.integration.07",
+        "integration.08": "local.integration.08",
+        "integration.09": "local.integration.09",
+        "integration.10": "local.integration.10",
+        "integration.11": "local.integration.11"
+      },
+      "dependencies": {
+        "integration.01": [],
+        "integration.02": [],
+        "integration.03": [],
+        "integration.04": [],
+        "integration.05": [],
+        "integration.06": [],
+        "integration.07": [],
+        "integration.08": [],
+        "integration.09": [],
+        "integration.10": [],
+        "integration.11": []
+      },
+      "goals": [
+        "integration.01",
+        "integration.02",
+        "integration.03",
+        "integration.04",
+        "integration.05",
+        "integration.06",
+        "integration.07",
+        "integration.08",
+        "integration.09",
+        "integration.10",
+        "integration.11"
+      ],
+      "layers": [
+        [
+          "integration.01",
+          "integration.02",
+          "integration.03",
+          "integration.04",
+          "integration.05",
+          "integration.06",
+          "integration.07",
+          "integration.08",
+          "integration.09",
+          "integration.10",
+          "integration.11"
+        ]
+      ],
+      "order": [
+        "integration.01",
+        "integration.02",
+        "integration.03",
+        "integration.04",
+        "integration.05",
+        "integration.06",
+        "integration.07",
+        "integration.08",
+        "integration.09",
+        "integration.10",
+        "integration.11"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.02": "local.integration.02"
+      },
+      "dependencies": {
+        "integration.02": []
+      },
+      "goals": [
+        "integration.02"
+      ],
+      "layers": [
+        [
+          "integration.02"
+        ]
+      ],
+      "order": [
+        "integration.02"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.03": "local.integration.03"
+      },
+      "dependencies": {
+        "integration.03": []
+      },
+      "goals": [
+        "integration.03"
+      ],
+      "layers": [
+        [
+          "integration.03"
+        ]
+      ],
+      "order": [
+        "integration.03"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.04": "local.integration.04"
+      },
+      "dependencies": {
+        "integration.04": []
+      },
+      "goals": [
+        "integration.04"
+      ],
+      "layers": [
+        [
+          "integration.04"
+        ]
+      ],
+      "order": [
+        "integration.04"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.05": "local.integration.05"
+      },
+      "dependencies": {
+        "integration.05": []
+      },
+      "goals": [
+        "integration.05"
+      ],
+      "layers": [
+        [
+          "integration.05"
+        ]
+      ],
+      "order": [
+        "integration.05"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.06": "local.integration.06"
+      },
+      "dependencies": {
+        "integration.06": []
+      },
+      "goals": [
+        "integration.06"
+      ],
+      "layers": [
+        [
+          "integration.06"
+        ]
+      ],
+      "order": [
+        "integration.06"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.07": "local.integration.07"
+      },
+      "dependencies": {
+        "integration.07": []
+      },
+      "goals": [
+        "integration.07"
+      ],
+      "layers": [
+        [
+          "integration.07"
+        ]
+      ],
+      "order": [
+        "integration.07"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.08": "local.integration.08"
+      },
+      "dependencies": {
+        "integration.08": []
+      },
+      "goals": [
+        "integration.08"
+      ],
+      "layers": [
+        [
+          "integration.08"
+        ]
+      ],
+      "order": [
+        "integration.08"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.09": "local.integration.09"
+      },
+      "dependencies": {
+        "integration.09": []
+      },
+      "goals": [
+        "integration.09"
+      ],
+      "layers": [
+        [
+          "integration.09"
+        ]
+      ],
+      "order": [
+        "integration.09"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.10": "local.integration.10"
+      },
+      "dependencies": {
+        "integration.10": []
+      },
+      "goals": [
+        "integration.10"
+      ],
+      "layers": [
+        [
+          "integration.10"
+        ]
+      ],
+      "order": [
+        "integration.10"
+      ]
+    },
+    {
+      "bindings": {
+        "integration.11": "local.integration.11"
+      },
+      "dependencies": {
+        "integration.11": []
+      },
+      "goals": [
+        "integration.11"
+      ],
+      "layers": [
+        [
+          "integration.11"
+        ]
+      ],
+      "order": [
+        "integration.11"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.01": "local.monitoring.01"
+      },
+      "dependencies": {
+        "monitoring.01": []
+      },
+      "goals": [
+        "monitoring.01"
+      ],
+      "layers": [
+        [
+          "monitoring.01"
+        ]
+      ],
+      "order": [
+        "monitoring.01"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.01": "local.monitoring.01",
+        "monitoring.02": "local.monitoring.02",
+        "monitoring.03": "local.monitoring.03",
+        "monitoring.04": "local.monitoring.04",
+        "monitoring.05": "local.monitoring.05",
+        "monitoring.06": "local.monitoring.06",
+        "monitoring.07": "local.monitoring.07",
+        "monitoring.08": "local.monitoring.08",
+        "monitoring.09": "local.monitoring.09",
+        "monitoring.10": "local.monitoring.10"
+      },
+      "dependencies": {
+        "monitoring.01": [],
+        "monitoring.02": [],
+        "monitoring.03": [],
+        "monitoring.04": [],
+        "monitoring.05": [],
+        "monitoring.06": [],
+        "monitoring.07": [],
+        "monitoring.08": [],
+        "monitoring.09": [],
+        "monitoring.10": []
+      },
+      "goals": [
+        "monitoring.01",
+        "monitoring.02",
+        "monitoring.03",
+        "monitoring.04",
+        "monitoring.05",
+        "monitoring.06",
+        "monitoring.07",
+        "monitoring.08",
+        "monitoring.09",
+        "monitoring.10"
+      ],
+      "layers": [
+        [
+          "monitoring.01",
+          "monitoring.02",
+          "monitoring.03",
+          "monitoring.04",
+          "monitoring.05",
+          "monitoring.06",
+          "monitoring.07",
+          "monitoring.08",
+          "monitoring.09",
+          "monitoring.10"
+        ]
+      ],
+      "order": [
+        "monitoring.01",
+        "monitoring.02",
+        "monitoring.03",
+        "monitoring.04",
+        "monitoring.05",
+        "monitoring.06",
+        "monitoring.07",
+        "monitoring.08",
+        "monitoring.09",
+        "monitoring.10"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.02": "local.monitoring.02"
+      },
+      "dependencies": {
+        "monitoring.02": []
+      },
+      "goals": [
+        "monitoring.02"
+      ],
+      "layers": [
+        [
+          "monitoring.02"
+        ]
+      ],
+      "order": [
+        "monitoring.02"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.03": "local.monitoring.03"
+      },
+      "dependencies": {
+        "monitoring.03": []
+      },
+      "goals": [
+        "monitoring.03"
+      ],
+      "layers": [
+        [
+          "monitoring.03"
+        ]
+      ],
+      "order": [
+        "monitoring.03"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.04": "local.monitoring.04"
+      },
+      "dependencies": {
+        "monitoring.04": []
+      },
+      "goals": [
+        "monitoring.04"
+      ],
+      "layers": [
+        [
+          "monitoring.04"
+        ]
+      ],
+      "order": [
+        "monitoring.04"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.05": "local.monitoring.05"
+      },
+      "dependencies": {
+        "monitoring.05": []
+      },
+      "goals": [
+        "monitoring.05"
+      ],
+      "layers": [
+        [
+          "monitoring.05"
+        ]
+      ],
+      "order": [
+        "monitoring.05"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.06": "local.monitoring.06"
+      },
+      "dependencies": {
+        "monitoring.06": []
+      },
+      "goals": [
+        "monitoring.06"
+      ],
+      "layers": [
+        [
+          "monitoring.06"
+        ]
+      ],
+      "order": [
+        "monitoring.06"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.07": "local.monitoring.07"
+      },
+      "dependencies": {
+        "monitoring.07": []
+      },
+      "goals": [
+        "monitoring.07"
+      ],
+      "layers": [
+        [
+          "monitoring.07"
+        ]
+      ],
+      "order": [
+        "monitoring.07"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.08": "local.monitoring.08"
+      },
+      "dependencies": {
+        "monitoring.08": []
+      },
+      "goals": [
+        "monitoring.08"
+      ],
+      "layers": [
+        [
+          "monitoring.08"
+        ]
+      ],
+      "order": [
+        "monitoring.08"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.09": "local.monitoring.09"
+      },
+      "dependencies": {
+        "monitoring.09": []
+      },
+      "goals": [
+        "monitoring.09"
+      ],
+      "layers": [
+        [
+          "monitoring.09"
+        ]
+      ],
+      "order": [
+        "monitoring.09"
+      ]
+    },
+    {
+      "bindings": {
+        "monitoring.10": "local.monitoring.10"
+      },
+      "dependencies": {
+        "monitoring.10": []
+      },
+      "goals": [
+        "monitoring.10"
+      ],
+      "layers": [
+        [
+          "monitoring.10"
+        ]
+      ],
+      "order": [
+        "monitoring.10"
+      ]
+    },
+    {
+      "bindings": {
+        "network.01": "local.network.01"
+      },
+      "dependencies": {
+        "network.01": []
+      },
+      "goals": [
+        "network.01"
+      ],
+      "layers": [
+        [
+          "network.01"
+        ]
+      ],
+      "order": [
+        "network.01"
+      ]
+    },
+    {
+      "bindings": {
+        "network.01": "local.network.01",
+        "network.02": "local.network.02",
+        "network.03": "local.network.03",
+        "network.04": "local.network.04",
+        "network.05": "local.network.05",
+        "network.06": "local.network.06",
+        "network.07": "local.network.07",
+        "network.08": "local.network.08",
+        "network.09": "local.network.09",
+        "network.10": "local.network.10"
+      },
+      "dependencies": {
+        "network.01": [],
+        "network.02": [],
+        "network.03": [],
+        "network.04": [],
+        "network.05": [],
+        "network.06": [],
+        "network.07": [],
+        "network.08": [],
+        "network.09": [],
+        "network.10": []
+      },
+      "goals": [
+        "network.01",
+        "network.02",
+        "network.03",
+        "network.04",
+        "network.05",
+        "network.06",
+        "network.07",
+        "network.08",
+        "network.09",
+        "network.10"
+      ],
+      "layers": [
+        [
+          "network.01",
+          "network.02",
+          "network.03",
+          "network.04",
+          "network.05",
+          "network.06",
+          "network.07",
+          "network.08",
+          "network.09",
+          "network.10"
+        ]
+      ],
+      "order": [
+        "network.01",
+        "network.02",
+        "network.03",
+        "network.04",
+        "network.05",
+        "network.06",
+        "network.07",
+        "network.08",
+        "network.09",
+        "network.10"
+      ]
+    },
+    {
+      "bindings": {
+        "network.02": "local.network.02"
+      },
+      "dependencies": {
+        "network.02": []
+      },
+      "goals": [
+        "network.02"
+      ],
+      "layers": [
+        [
+          "network.02"
+        ]
+      ],
+      "order": [
+        "network.02"
+      ]
+    },
+    {
+      "bindings": {
+        "network.03": "local.network.03"
+      },
+      "dependencies": {
+        "network.03": []
+      },
+      "goals": [
+        "network.03"
+      ],
+      "layers": [
+        [
+          "network.03"
+        ]
+      ],
+      "order": [
+        "network.03"
+      ]
+    },
+    {
+      "bindings": {
+        "network.04": "local.network.04"
+      },
+      "dependencies": {
+        "network.04": []
+      },
+      "goals": [
+        "network.04"
+      ],
+      "layers": [
+        [
+          "network.04"
+        ]
+      ],
+      "order": [
+        "network.04"
+      ]
+    },
+    {
+      "bindings": {
+        "network.05": "local.network.05"
+      },
+      "dependencies": {
+        "network.05": []
+      },
+      "goals": [
+        "network.05"
+      ],
+      "layers": [
+        [
+          "network.05"
+        ]
+      ],
+      "order": [
+        "network.05"
+      ]
+    },
+    {
+      "bindings": {
+        "network.06": "local.network.06"
+      },
+      "dependencies": {
+        "network.06": []
+      },
+      "goals": [
+        "network.06"
+      ],
+      "layers": [
+        [
+          "network.06"
+        ]
+      ],
+      "order": [
+        "network.06"
+      ]
+    },
+    {
+      "bindings": {
+        "network.07": "local.network.07"
+      },
+      "dependencies": {
+        "network.07": []
+      },
+      "goals": [
+        "network.07"
+      ],
+      "layers": [
+        [
+          "network.07"
+        ]
+      ],
+      "order": [
+        "network.07"
+      ]
+    },
+    {
+      "bindings": {
+        "network.08": "local.network.08"
+      },
+      "dependencies": {
+        "network.08": []
+      },
+      "goals": [
+        "network.08"
+      ],
+      "layers": [
+        [
+          "network.08"
+        ]
+      ],
+      "order": [
+        "network.08"
+      ]
+    },
+    {
+      "bindings": {
+        "network.09": "local.network.09"
+      },
+      "dependencies": {
+        "network.09": []
+      },
+      "goals": [
+        "network.09"
+      ],
+      "layers": [
+        [
+          "network.09"
+        ]
+      ],
+      "order": [
+        "network.09"
+      ]
+    },
+    {
+      "bindings": {
+        "network.10": "local.network.10"
+      },
+      "dependencies": {
+        "network.10": []
+      },
+      "goals": [
+        "network.10"
+      ],
+      "layers": [
+        [
+          "network.10"
+        ]
+      ],
+      "order": [
+        "network.10"
+      ]
+    },
+    {
+      "bindings": {
+        "security.01": "local.security.01"
+      },
+      "dependencies": {
+        "security.01": []
+      },
+      "goals": [
+        "security.01"
+      ],
+      "layers": [
+        [
+          "security.01"
+        ]
+      ],
+      "order": [
+        "security.01"
+      ]
+    },
+    {
+      "bindings": {
+        "security.01": "local.security.01",
+        "security.02": "local.security.02",
+        "security.03": "local.security.03",
+        "security.04": "local.security.04",
+        "security.05": "local.security.05",
+        "security.06": "local.security.06",
+        "security.07": "local.security.07",
+        "security.08": "local.security.08",
+        "security.09": "local.security.09",
+        "security.10": "local.security.10"
+      },
+      "dependencies": {
+        "security.01": [],
+        "security.02": [],
+        "security.03": [],
+        "security.04": [],
+        "security.05": [],
+        "security.06": [],
+        "security.07": [],
+        "security.08": [],
+        "security.09": [],
+        "security.10": []
+      },
+      "goals": [
+        "security.01",
+        "security.02",
+        "security.03",
+        "security.04",
+        "security.05",
+        "security.06",
+        "security.07",
+        "security.08",
+        "security.09",
+        "security.10"
+      ],
+      "layers": [
+        [
+          "security.01",
+          "security.02",
+          "security.03",
+          "security.04",
+          "security.05",
+          "security.06",
+          "security.07",
+          "security.08",
+          "security.09",
+          "security.10"
+        ]
+      ],
+      "order": [
+        "security.01",
+        "security.02",
+        "security.03",
+        "security.04",
+        "security.05",
+        "security.06",
+        "security.07",
+        "security.08",
+        "security.09",
+        "security.10"
+      ]
+    },
+    {
+      "bindings": {
+        "security.02": "local.security.02"
+      },
+      "dependencies": {
+        "security.02": []
+      },
+      "goals": [
+        "security.02"
+      ],
+      "layers": [
+        [
+          "security.02"
+        ]
+      ],
+      "order": [
+        "security.02"
+      ]
+    },
+    {
+      "bindings": {
+        "security.03": "local.security.03"
+      },
+      "dependencies": {
+        "security.03": []
+      },
+      "goals": [
+        "security.03"
+      ],
+      "layers": [
+        [
+          "security.03"
+        ]
+      ],
+      "order": [
+        "security.03"
+      ]
+    },
+    {
+      "bindings": {
+        "security.04": "local.security.04"
+      },
+      "dependencies": {
+        "security.04": []
+      },
+      "goals": [
+        "security.04"
+      ],
+      "layers": [
+        [
+          "security.04"
+        ]
+      ],
+      "order": [
+        "security.04"
+      ]
+    },
+    {
+      "bindings": {
+        "security.05": "local.security.05"
+      },
+      "dependencies": {
+        "security.05": []
+      },
+      "goals": [
+        "security.05"
+      ],
+      "layers": [
+        [
+          "security.05"
+        ]
+      ],
+      "order": [
+        "security.05"
+      ]
+    },
+    {
+      "bindings": {
+        "security.06": "local.security.06"
+      },
+      "dependencies": {
+        "security.06": []
+      },
+      "goals": [
+        "security.06"
+      ],
+      "layers": [
+        [
+          "security.06"
+        ]
+      ],
+      "order": [
+        "security.06"
+      ]
+    },
+    {
+      "bindings": {
+        "security.07": "local.security.07"
+      },
+      "dependencies": {
+        "security.07": []
+      },
+      "goals": [
+        "security.07"
+      ],
+      "layers": [
+        [
+          "security.07"
+        ]
+      ],
+      "order": [
+        "security.07"
+      ]
+    },
+    {
+      "bindings": {
+        "security.08": "local.security.08"
+      },
+      "dependencies": {
+        "security.08": []
+      },
+      "goals": [
+        "security.08"
+      ],
+      "layers": [
+        [
+          "security.08"
+        ]
+      ],
+      "order": [
+        "security.08"
+      ]
+    },
+    {
+      "bindings": {
+        "security.09": "local.security.09"
+      },
+      "dependencies": {
+        "security.09": []
+      },
+      "goals": [
+        "security.09"
+      ],
+      "layers": [
+        [
+          "security.09"
+        ]
+      ],
+      "order": [
+        "security.09"
+      ]
+    },
+    {
+      "bindings": {
+        "security.10": "local.security.10"
+      },
+      "dependencies": {
+        "security.10": []
+      },
+      "goals": [
+        "security.10"
+      ],
+      "layers": [
+        [
+          "security.10"
+        ]
+      ],
+      "order": [
+        "security.10"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.01": "local.storage.01"
+      },
+      "dependencies": {
+        "storage.01": []
+      },
+      "goals": [
+        "storage.01"
+      ],
+      "layers": [
+        [
+          "storage.01"
+        ]
+      ],
+      "order": [
+        "storage.01"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.01": "local.storage.01",
+        "storage.02": "local.storage.02",
+        "storage.03": "local.storage.03",
+        "storage.04": "local.storage.04",
+        "storage.05": "local.storage.05",
+        "storage.06": "local.storage.06",
+        "storage.07": "local.storage.07",
+        "storage.08": "local.storage.08",
+        "storage.09": "local.storage.09"
+      },
+      "dependencies": {
+        "storage.01": [],
+        "storage.02": [],
+        "storage.03": [],
+        "storage.04": [],
+        "storage.05": [],
+        "storage.06": [],
+        "storage.07": [],
+        "storage.08": [],
+        "storage.09": []
+      },
+      "goals": [
+        "storage.01",
+        "storage.02",
+        "storage.03",
+        "storage.04",
+        "storage.05",
+        "storage.06",
+        "storage.07",
+        "storage.08",
+        "storage.09"
+      ],
+      "layers": [
+        [
+          "storage.01",
+          "storage.02",
+          "storage.03",
+          "storage.04",
+          "storage.05",
+          "storage.06",
+          "storage.07",
+          "storage.08",
+          "storage.09"
+        ]
+      ],
+      "order": [
+        "storage.01",
+        "storage.02",
+        "storage.03",
+        "storage.04",
+        "storage.05",
+        "storage.06",
+        "storage.07",
+        "storage.08",
+        "storage.09"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.02": "local.storage.02"
+      },
+      "dependencies": {
+        "storage.02": []
+      },
+      "goals": [
+        "storage.02"
+      ],
+      "layers": [
+        [
+          "storage.02"
+        ]
+      ],
+      "order": [
+        "storage.02"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.03": "local.storage.03"
+      },
+      "dependencies": {
+        "storage.03": []
+      },
+      "goals": [
+        "storage.03"
+      ],
+      "layers": [
+        [
+          "storage.03"
+        ]
+      ],
+      "order": [
+        "storage.03"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.04": "local.storage.04"
+      },
+      "dependencies": {
+        "storage.04": []
+      },
+      "goals": [
+        "storage.04"
+      ],
+      "layers": [
+        [
+          "storage.04"
+        ]
+      ],
+      "order": [
+        "storage.04"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.05": "local.storage.05"
+      },
+      "dependencies": {
+        "storage.05": []
+      },
+      "goals": [
+        "storage.05"
+      ],
+      "layers": [
+        [
+          "storage.05"
+        ]
+      ],
+      "order": [
+        "storage.05"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.06": "local.storage.06"
+      },
+      "dependencies": {
+        "storage.06": []
+      },
+      "goals": [
+        "storage.06"
+      ],
+      "layers": [
+        [
+          "storage.06"
+        ]
+      ],
+      "order": [
+        "storage.06"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.07": "local.storage.07"
+      },
+      "dependencies": {
+        "storage.07": []
+      },
+      "goals": [
+        "storage.07"
+      ],
+      "layers": [
+        [
+          "storage.07"
+        ]
+      ],
+      "order": [
+        "storage.07"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.08": "local.storage.08"
+      },
+      "dependencies": {
+        "storage.08": []
+      },
+      "goals": [
+        "storage.08"
+      ],
+      "layers": [
+        [
+          "storage.08"
+        ]
+      ],
+      "order": [
+        "storage.08"
+      ]
+    },
+    {
+      "bindings": {
+        "storage.09": "local.storage.09"
+      },
+      "dependencies": {
+        "storage.09": []
+      },
+      "goals": [
+        "storage.09"
+      ],
+      "layers": [
+        [
+          "storage.09"
+        ]
+      ],
+      "order": [
+        "storage.09"
+      ]
+    }
+  ]
+}

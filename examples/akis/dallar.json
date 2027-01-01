@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "input": "reference",
+  "steps": [
+    {"id": "oku", "task_id": "data.02", "from": "input"},
+    {"id": "sec", "task_id": "data.06", "from": "oku"},
+    {"id": "sirala", "task_id": "database.01", "from": "sec"},
+    {"id": "etiketle", "task_id": "data.08", "from": "sec"},
+    {"id": "csv", "task_id": "data.11", "from": "sirala", "after": ["etiketle"]}
+  ]
+}

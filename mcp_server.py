@@ -105,6 +105,8 @@ def handle_request(request: Dict[str, Any], legacy=False) -> Optional[Dict[str, 
             if name != "otomasyon":
                 return rpc_response(request_id, error={"code": -32602, "message": f"Bilinmeyen araç: {name}"})
             try:
+                if not isinstance(arguments, dict) or set(arguments) - {"task_ids", "reference"}:
+                    raise ValueError("MCP accepts only task_ids and reference")
                 result = calistir(arguments)
             except Exception as exc:
                 result = {"ok": False, "error": str(exc)}
