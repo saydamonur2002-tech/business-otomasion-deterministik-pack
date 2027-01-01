@@ -1,3 +1,4 @@
+from contextlib import closing
 import copy
 import json
 import sqlite3
@@ -22,7 +23,7 @@ class ReferenceTests(unittest.TestCase):
 
     def test_curve_oracle_independent_sql(self):
         rows=d.validate(self.ref)
-        with sqlite3.connect(':memory:') as db:
+        with closing(sqlite3.connect(':memory:')) as db:
             db.execute('CREATE TABLE p (load INT, watts INT, ops INT)')
             db.executemany('INSERT INTO p VALUES (?,?,?)',[(r['target_pct'],r['power_w'],r['ssj_ops_s']) for r in rows])
             expected=db.execute('SELECT load, watts*60, CAST(ops AS REAL)*100/(SELECT MAX(ops) FROM p) FROM p ORDER BY load').fetchall()

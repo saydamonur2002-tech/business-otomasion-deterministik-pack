@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "input": "pairs",
+  "steps": [
+    {"id": "sec", "task_id": "data.06", "from": "input", "check": "nonempty"},
+    {"id": "csv", "task_id": "data.11", "from": "sec"}
+  ]
+}

@@ -42,7 +42,7 @@ def normalize_goals(goals, tasks):
         raise ValueError('Duplicate task ID')
     for g in goals:
         route = c.route(g, tasks)
-        if route['status'] != 'PILOT_BINDING' or g not in DEPENDENCIES:
+        if route['status'] != 'PILOT_BINDING' or g not in getattr(tasks, 'recipes', DEPENDENCIES):
             raise ValueError(route['status'] if route['status'] != 'PILOT_BINDING' else 'BLOCKED_NO_RECIPE')
     return sorted(goals)
 
@@ -50,16 +50,17 @@ def normalize_goals(goals, tasks):
 def define(goals, tasks):
     """V1: expand explicit task definitions; V2: order causal dependencies."""
     goals = normalize_goals(goals, tasks)
-    rules = [{'if': [node], 'then': dep} for node, deps in DEPENDENCIES.items() for dep in deps]
+    recipes = getattr(tasks, 'recipes', DEPENDENCIES)
+    rules = [{'if': [node], 'then': dep} for node, deps in recipes.items() for dep in deps]
     nodes = forward_chain({'facts': goals, 'rules': rules})['facts']
-    edges = [[dep, node] for node in nodes for dep in DEPENDENCIES[node]]
+    edges = [[dep, node] for node in nodes for dep in recipes[node]]
     order = topological_order({'nodes': nodes, 'edges': edges})['order']
     depth = {}
     for node in order:
-        depth[node] = max((depth[d] + 1 for d in DEPENDENCIES[node]), default=0)
+        depth[node] = max((depth[d] + 1 for d in recipes[node]), default=0)
     layers = [[n for n in order if depth[n] == i] for i in range(max(depth.values()) + 1)]
     return {'goals': goals, 'order': order, 'layers': layers,
-            'dependencies': {n: list(DEPENDENCIES[n]) for n in order},
+            'dependencies': {n: list(recipes[n]) for n in order},
             'bindings': {n: c.route(n, tasks)['binding'] for n in order}}
 
 
@@ -99,6 +100,8 @@ class Memory:
     def __init__(self, tasks, records=None):
         self.tasks = tasks
         self.fingerprint = source_fingerprint()
+        if hasattr(tasks, 'extension_hash'):
+            self.fingerprint = digest([self.fingerprint, tasks.extension_hash])
         self.methods = {}
         if records is not None:
             if not isinstance(records, dict) or set(records) != {'schema_version', 'source_sha256', 'methods'}:
@@ -138,6 +141,9 @@ def _load_memory(raw):
 
 
 def request(payload, memory_path=DEFAULT_MEMORY):
+    if isinstance(payload, dict) and payload.get('profile') == 'local':
+        from .local import local_request
+        return local_request(payload)
     if not isinstance(payload, dict) or set(payload) not in ({'task_ids'}, {'task_ids', 'reference'}):
         raise ValueError('Only task_ids and optional reference accepted')
     memory = _load_memory(Path(memory_path).read_bytes())

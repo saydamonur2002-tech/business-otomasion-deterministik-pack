@@ -34,7 +34,12 @@ def calistir_legacy(request: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Deterministik görev otomasyonu")
+    if any(arg.split('=', 1)[0] in ('--akis', '--yontem', '--katalog') for arg in sys.argv[1:]):
+        from cloud_automation.flow_cli import main as flow_main
+        return flow_main()
+    parser = argparse.ArgumentParser(
+        description="Deterministik görev otomasyonu",
+        epilog="Yeni akışlar için --katalog --help veya --katalog. Örnekler için AKIS.md")
     parser.add_argument("--girdi", type=Path, help="JSON istek dosyası")
     parser.add_argument("--stdin", action="store_true", help="JSON isteğini stdin'den oku")
     parser.add_argument("--cikti-dosyasi", type=Path, help="Sonucu JSON dosyasına yaz")
