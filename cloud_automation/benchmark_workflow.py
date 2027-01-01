@@ -55,6 +55,6 @@ if __name__ == '__main__':
     p.add_argument('--mode',choices=['old','serial','entry'],required=True)
     p.add_argument('--count',type=int,default=1000)
     a=p.parse_args()
-    if not 1<=a.count<=10000:
+    if not 1<=a.count<=1000000:
         p.error('count outside limits')
     print(json.dumps(run(a.mode,a.count),sort_keys=True))

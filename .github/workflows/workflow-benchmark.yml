@@ -1,7 +1,17 @@
-name: Workflow benchmark (1000 tekrar)
+name: Workflow benchmark
 
 on:
   workflow_dispatch:
+    inputs:
+      iterations:
+        description: Tekrar sayisi
+        required: true
+        type: choice
+        default: '1000'
+        options:
+          - '1000'
+          - '100000'
+          - '1000000'
   push:
     paths:
       - '.github/workflows/workflow-benchmark.yml'
@@ -15,23 +25,25 @@ permissions:
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run 1000 workflow iterations
+      - name: Run workflow benchmark
+        env:
+          ITERATIONS: ${{ inputs.iterations || '1000' }}
         run: |
-          python -B -m cloud_automation.benchmark_workflow --mode entry --count 1000 | tee benchmark.json
+          python -B -m cloud_automation.benchmark_workflow --mode entry --count "$ITERATIONS" | tee benchmark.json
           {
-            echo '### Workflow benchmark (1000 iterations)'
+            echo "### Workflow benchmark ($ITERATIONS iterations)"
             echo '```json'
             cat benchmark.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: workflow-benchmark-1000
+          name: workflow-benchmark-${{ inputs.iterations || '1000' }}
           path: benchmark.json
           if-no-files-found: error

@@ -1,6 +1,9 @@
 """Actual new entry/worker regression tests: no old matching or validator call."""
 import copy
+import contextlib
+import io
 import json
+import runpy
 import subprocess
 import sys
 import threading
@@ -31,6 +34,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual((results['training_inputs'],results['held_out_inputs'],results['correct']), (240,120,360))
         self.assertEqual(results['parts_executed'],1080)
         self.assertEqual(len(memory.methods),15)
+
+    def test_benchmark_count_limits(self):
+        for count in (100000, 1000000, 1000001):
+            with self.subTest(count=count), \
+                 patch.object(sys, 'argv', ['benchmark_workflow', '--mode', 'entry', '--count', str(count)]), \
+                 patch('cloud_automation.anti_jepa.synthetic', side_effect=RuntimeError('accepted count')), \
+                 contextlib.redirect_stderr(io.StringIO()):
+                if count <= 1000000:
+                    with self.assertRaisesRegex(RuntimeError, 'accepted count'):
+                        runpy.run_module('cloud_automation.benchmark_workflow', run_name='__main__')
+                else:
+                    with self.assertRaises(SystemExit) as exc:
+                        runpy.run_module('cloud_automation.benchmark_workflow', run_name='__main__')
+                    self.assertEqual(exc.exception.code, 2)
 
     def test_definition_only_does_not_execute(self):
         with patch.object(c,'dispatch',side_effect=AssertionError('unexpected execution')):
