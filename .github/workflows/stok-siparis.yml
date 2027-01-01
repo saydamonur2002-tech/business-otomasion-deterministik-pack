@@ -1,0 +1,219 @@
+# Bu dosyayı .github/workflows/ dizinine tek başına koyabilirsiniz.
+# Yalnızca manuel çalışır. Görev tanımları STOK_AKISI içinde yer alır.
+# Eksik bağlantılarda sekiz kontrolün tamamını bitirir ve kod 2 ile durur.
+name: Stok ve sipariş akışı · Ön kontrol
+"on":
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Görevleri sırala ve mevcut bağlantıları ayrı ayrı sorgula
+        shell: python3 -B {0}
+        env:
+          STOK_AKISI: |
+            {
+              "ad": "Stok ve sipariş akışı",
+              "surum": "1.0.0",
+              "hedef_dil": "C",
+              "kapsam": "Bir sipariş tek ürün içerir. Ürün bir kez açılır. Sonraki siparişler sorguyla başlar.",
+              "yurutme": {
+                "kimlikler": "Yerel görev kimliklerini ayrı ayrı sorgula. Mevcut işlev bulunamazsa o görevi engelli olarak bildir.",
+                "sinir": "Yalnızca mevcut becerileri kullan. LLM ile uygulama kodu üretme. Şablon, koordinatör veya ANTİ-JEPA hafızası ekleme ya da değiştirme.",
+                "bagimlilik": "Bir sipariş için tek yol seç. Başarısız işlemin bağımlılarını çalıştırma. Bağımsız denetimleri sürdür.",
+                "es_zamanlilik": "Farklı siparişler aynı ürün kaydını paylaşır. Stok ve sipariş değişikliklerini tek atomik işlemde yap. Karar verirken güncel veriyi yeniden oku.",
+                "hata": "Başarısız değişikliği geri al. Ret nedenini kaydet. Başarısız ayırmada sipariş BEKLIYOR durumunda kalır.",
+                "kayit": ["task_id", "girdi", "beceri", "cikti", "denetim_sonucu", "hata"],
+                "basari": "Yalnızca akışın ürettiği C uygulaması derlenip kabul testlerini geçerse uygulama başarılı sayılır."
+              },
+              "girdi": {
+                "urun_id": "Boş olmayan benzersiz ürün kimliği",
+                "ad": "Boş olmayan ürün adı",
+                "baslangic": "Sıfır veya pozitif tam sayı",
+                "siparis_id": "Boş olmayan benzersiz sipariş kimliği",
+                "miktar": "Pozitif tam sayı",
+                "karar": ["AYIR", "ONAYLA", "IPTAL"]
+              },
+              "adimlar": [
+                {
+                  "task_id": "stok.01",
+                  "gorev": "Ürün kaydı oluştur.",
+                  "girdi": ["urun_id", "ad", "baslangic"],
+                  "islem": "Satılabilir miktarı başlangıç stoğuna eşitle. Ayrılmış ve satılmış miktarları sıfırla.",
+                  "denetim": "Eksik alanı, yinelenen ürün kimliğini ve geçersiz başlangıç miktarını reddet. Mevcut ürünü sıfırlama.",
+                  "cikti": ["urun_id", "baslangic", "satilabilir", "ayrilmis", "satilmis"]
+                },
+                {
+                  "task_id": "stok.02",
+                  "gorev": "Ürünü sorgula.",
+                  "girdi": ["urun_id"],
+                  "islem": "Ürünün stok miktarlarını aynı anda geçerli olan tek bir kayıttan oku.",
+                  "denetim": "Ürün yoksa dur. Bu sorguyla stok ayırma.",
+                  "cikti": ["urun_id", "satilabilir", "ayrilmis", "satilmis"]
+                },
+                {
+                  "task_id": "stok.03",
+                  "gorev": "Sipariş oluştur.",
+                  "girdi": ["urun_id", "siparis_id", "miktar"],
+                  "islem": "Siparişi BEKLIYOR durumunda kaydet. Ürün stoklarını değiştirme.",
+                  "denetim": "Bilinmeyen ürünü, yinelenen sipariş kimliğini ve pozitif tam sayı olmayan miktarı reddet.",
+                  "cikti": ["siparis_id", "urun_id", "miktar", "durum"]
+                },
+                {
+                  "task_id": "stok.04",
+                  "gorev": "Stok ayır.",
+                  "girdi": ["siparis_id"],
+                  "islem": "Sipariş miktarını satılabilir stoktan ayrılmış stoğa aktar. Siparişi AYRILDI olarak işaretle.",
+                  "denetim": "Yalnızca BEKLIYOR durumunu kabul et. Aynı işlem içinde güncel satılabilir stoğun yeterli olduğunu doğrula. Yetersizse YETERSIZ_STOK döndür.",
+                  "cikti": ["siparis_id", "urun_id", "durum", "satilabilir", "ayrilmis"]
+                },
+                {
+                  "task_id": "stok.05",
+                  "gorev": "Siparişi onayla.",
+                  "girdi": ["siparis_id"],
+                  "islem": "Sipariş miktarını ayrılmış stoktan satılmış stoğa aktar. Durumu ONAYLANDI yap.",
+                  "denetim": "Yalnızca AYRILDI durumunu kabul et. Satılabilir miktarı ikinci kez düşme.",
+                  "cikti": ["siparis_id", "urun_id", "durum", "ayrilmis", "satilmis"]
+                },
+                {
+                  "task_id": "stok.06",
+                  "gorev": "Siparişi iptal et.",
+                  "girdi": ["siparis_id"],
+                  "islem": "Sipariş miktarını ayrılmış stoktan satılabilir stoğa geri aktar. Durumu IPTAL_EDILDI yap.",
+                  "denetim": "Yalnızca AYRILDI durumunu kabul et. Onaylanmış ve iptal edilmiş siparişleri reddet.",
+                  "cikti": ["siparis_id", "urun_id", "durum", "satilabilir", "ayrilmis"]
+                },
+                {
+                  "task_id": "stok.07",
+                  "gorev": "Stok bütünlüğünü doğrula.",
+                  "girdi": ["urun_id"],
+                  "islem": "Ürün ve siparişleri aynı tutarlı anlık görüntüden oku. Ayrılmış ve onaylanmış siparişleri ayrı ayrı topla.",
+                  "denetim": "Hiçbir miktar negatif olamaz. Satılabilir + ayrılmış + satılmış = başlangıç olmalı. AYRILDI toplamı ayrılmışa, ONAYLANDI toplamı satılmışa eşit olmalı.",
+                  "cikti": ["urun_id", "baslangic", "satilabilir", "ayrilmis", "satilmis", "tutarli"]
+                },
+                {
+                  "task_id": "stok.08",
+                  "gorev": "Sonucu göster.",
+                  "girdi": ["urun_id", "baslangic", "satilabilir", "ayrilmis", "satilmis", "tutarli"],
+                  "islem": "Denetimden geçen anlık görüntüyü ürün kimliği ve miktarlarla raporla.",
+                  "denetim": "Tutarsız veriyi başarılı gösterme. Raporun tüm değerlerini denetlenen görüntüyle karşılaştır.",
+                  "cikti": ["rapor"]
+                }
+              ],
+              "yollar": {
+                "URUN_AC": ["stok.01", "stok.02", "stok.07", "stok.08"],
+                "AYIR": ["stok.02", "stok.03", "stok.04", "stok.07", "stok.08"],
+                "ONAYLA": ["stok.02", "stok.03", "stok.04", "stok.05", "stok.07", "stok.08"],
+                "IPTAL": ["stok.02", "stok.03", "stok.04", "stok.06", "stok.07", "stok.08"],
+                "AYRILANI_ONAYLA": ["stok.05", "stok.07", "stok.08"],
+                "AYRILANI_IPTAL_ET": ["stok.06", "stok.07", "stok.08"],
+                "RAPOR": ["stok.07", "stok.08"]
+              },
+              "kabul_testleri": {
+                "kurulum": "Her senaryoda boş veritabanında URUN_AC yoluyla U1 adlı ürünü 100 birimle aç. Tüm işlemler bu ürüne aittir. Her ret sonrasında stok ve sipariş durumunu doğrula.",
+                "sirali": {
+                  "istekler": [
+                    {"yol": "ONAYLA", "siparis_id": "S1", "miktar": 10},
+                    {"yol": "AYIR", "siparis_id": "S2", "miktar": 5},
+                    {"yol": "AYRILANI_IPTAL_ET", "siparis_id": "S2"}
+                  ],
+                  "ara_satilabilir": [90, 85, 90],
+                  "beklenen": {"satilabilir": 90, "ayrilmis": 0, "satilmis": 10}
+                },
+                "es_zamanli": {
+                  "yol": "AYIR", "istek_sayisi": 150, "miktar": 1, "siparis_id": "S001..S150",
+                  "kosul": "Aynı ürün üzerinde 150 isteği ortak başlangıç sinyaliyle serbest bırak. Kabul ölçütü başarılı stok ayırmadır. Hepsi tamamlanınca RAPOR yolunu çalıştır.",
+                  "beklenen": {"kabul": 100, "YETERSIZ_STOK": 50, "satilabilir": 0, "ayrilmis": 100, "satilmis": 0}
+                },
+                "tekrar_iptal": {
+                  "istekler": [
+                    {"yol": "IPTAL", "siparis_id": "S3", "miktar": 5},
+                    {"yol": "AYRILANI_IPTAL_ET", "siparis_id": "S3"}
+                  ],
+                  "beklenen": {"ikinci_istek": "RET", "satilabilir": 100, "ayrilmis": 0, "satilmis": 0}
+                },
+                "cakisan_kararlar": {
+                  "hazirlik": {"yol": "AYIR", "siparis_id": "S4", "miktar": 10},
+                  "es_zamanli_yollar": ["AYRILANI_ONAYLA", "AYRILANI_IPTAL_ET"],
+                  "beklenen": "S4 için tam bir karar kabul edilmeli. Diğeri reddedilmeli. Ayrılmış miktar sıfır, satılabilir ve satılmış miktarlar 90 ve 10 ya da 100 ve 0 olmalı."
+                },
+                "gecersiz_girdi": {
+                  "ayri_denemeler": ["Bilinmeyen ürün", "Tekrarlanan ürün kimliği", "Bilinmeyen sipariş", "Tekrarlanan sipariş kimliği", "Sıfır sipariş miktarı", "Negatif sipariş miktarı", "Aynı siparişe ikinci ayırma", "Onay sonrası iptal"],
+                  "beklenen": "Her geçersiz işlem reddedilmeli ve işlem öncesi kayıtlar korunmalı."
+                }
+              }
+            }
+        run: |
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, os.getcwd())
+          from cloud_automation import coordinator, workflow
+          from cloud_automation.skills.rule_forward_chain import perform as expand
+          from cloud_automation.skills.workflow_topological_order import perform as sort
+
+          plan = json.loads(os.environ["STOK_AKISI"])
+          steps = {s["task_id"]: s for s in plan["adimlar"]}
+          if len(steps) != len(plan["adimlar"]) or len(steps) != 8:
+              raise ValueError("Sekiz ayrı görev gerekli")
+          for step in steps.values():
+              if not all(step.get(k) for k in ("gorev", "islem", "denetim", "girdi", "cikti")):
+                  raise ValueError(step["task_id"])
+
+          lines = ["## Stok ve sipariş akışı", "", "### Görev sıralaması", ""]
+          used = set()
+          for name, path in plan["yollar"].items():
+              if len(set(path)) != len(path) or not set(path) <= set(steps):
+                  raise ValueError(name)
+              if {"stok.05", "stok.06"} <= set(path) or path[-2:] != ["stok.07", "stok.08"]:
+                  raise ValueError("Geçersiz karar veya rapor yolu " + name)
+              available = set(plan["girdi"])
+              for key in path:
+                  missing = set(steps[key]["girdi"]) - available
+                  if missing:
+                      raise ValueError(f"{name} / {key} eksik girdi {missing}")
+                  available.update(steps[key]["cikti"])
+              edges = [[a, b] for a, b in zip(path, path[1:])]
+              rules = [{"if": [b], "then": a} for a, b in edges]
+              nodes = expand({"facts": [path[-1]], "rules": rules})["facts"]
+              order = sort({"nodes": nodes, "edges": edges})["order"]
+              if order != path:
+                  raise ValueError("Sıralama uyuşmuyor " + name)
+              used.update(order)
+              lines.append(f"- **{name}**  " + " → ".join(order))
+          if used != set(steps):
+              raise ValueError("Akış dışında görev var")
+
+          tasks = coordinator.catalog_index()
+          lines.extend(["", "### Koordinatör ve yöntem hafızası", "",
+                        "| Kimlik | Görev | Durum | Bağlı işlev |", "|---|---|---|---|"])
+          blocked = 0
+          for key, step in steps.items():
+              route = coordinator.route(key, tasks)
+              payload = {"task_ids": [key]}
+              try:
+                  result = workflow.request(payload)
+              except ValueError as error:
+                  status = str(error)
+                  blocked += 1
+              else:
+                  if result["executed"] or key not in result["method"]["goals"]:
+                      raise RuntimeError("Ön kontrol sözleşmesi bozuldu")
+                  status = "PLAN_READY"
+              print(json.dumps({"istek": payload, "rota": route, "durum": status}, ensure_ascii=False))
+              lines.append(f"| {key} | {step['gorev']} | {status} | {route.get('binding') or '—'} |")
+          lines.extend(["", f"**{blocked}/{len(steps)} görev engelli.**",
+                        "Bu ön kontrol uygulama üretmez. C derlemesi ve kabul testleri çalıştırılmadı."])
+          report = "\n".join(lines)
+          print(report)
+          if os.getenv("GITHUB_STEP_SUMMARY"):
+              with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+                  print(report, file=out)
+          if blocked:
+              print("::error::Eksik görev bağlantıları var. Ayrıntılar çalışma özetinde.")
+              sys.exit(2)
