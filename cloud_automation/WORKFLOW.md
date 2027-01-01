@@ -42,7 +42,7 @@ python3 -B -m cloud_automation.benchmark_workflow --mode serial --count 1000
 python3 -B -m cloud_automation.benchmark_workflow --mode entry --count 1000
 ```
 
-GitHub Actions üzerindeki `Workflow benchmark` işi, Windmill olmadan yalnızca
+GitHub Actions üzerindeki `1000 -b workflow` işi, Windmill olmadan yalnızca
 `entry` modunu çalıştırır. Elle başlatırken 1.000, 100.000 veya 1.000.000
 sentetik girdi seçilebilir; ilgili kaynaklara yapılan push 1.000 girdi kullanır. Sonuçlar
 bağımsız Anti-JEPA oracle ile karşılaştırılır; ölçüm iş özetinde ve

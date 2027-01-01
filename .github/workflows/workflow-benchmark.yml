@@ -1,4 +1,4 @@
-name: Workflow benchmark
+name: 1000 -b workflow
 
 on:
   workflow_dispatch:
