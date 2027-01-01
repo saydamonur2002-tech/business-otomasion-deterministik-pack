@@ -42,6 +42,13 @@ python3 -B -m cloud_automation.benchmark_workflow --mode serial --count 1000
 python3 -B -m cloud_automation.benchmark_workflow --mode entry --count 1000
 ```
 
+GitHub Actions üzerindeki `Workflow benchmark (1000 tekrar)` işi, Windmill
+olmadan yalnızca `entry` modunu 1000 sentetik girdide çalıştırır. Sonuçlar
+bağımsız Anti-JEPA oracle ile karşılaştırılır; ölçüm iş özetinde ve
+`workflow-benchmark-1000` artifact'inde JSON olarak bulunur. İş elle veya ilgili
+kaynaklara yapılan push ile tetiklenebilir. Bu tek koşu, eski ve seri yolların
+karşılaştırması değildir; runner'a göre süreler değişir.
+
 360 farklı yapay girdi (240 maruziyet, 120 ayrı sınama), 15 görev birleşimi,
 1080 alt işlem. 360/360 tam çıktı karşılaştırması doğru. 41 birim/regresyon
 testi geçti. 106 görevin tamamı yönlendirme sınamasından geçti; bunların 102'si

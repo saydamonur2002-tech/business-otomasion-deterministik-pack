@@ -1,0 +1,37 @@
+name: Workflow benchmark (1000 tekrar)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/workflow-benchmark.yml'
+      - 'cloud_automation/**'
+      - 'catalogs/cloud-automation-triplets.json'
+      - 'otomasyon_betigi.py'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run 1000 workflow iterations
+        run: |
+          python -B -m cloud_automation.benchmark_workflow --mode entry --count 1000 | tee benchmark.json
+          {
+            echo '### Workflow benchmark (1000 iterations)'
+            echo '```json'
+            cat benchmark.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow-benchmark-1000
+          path: benchmark.json
+          if-no-files-found: error
