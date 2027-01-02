@@ -1,0 +1,111 @@
+### İzdüşümsel Akış ve Ayrışım Metodolojisi (İAAM)
+
+### 1\. Temel yaklaşım
+
+Bir problem, birbirleriyle ilişkili unsurların oluşturduğu dinamik bir bütün olarak ele alınır. Çözüm, bütüne doğrudan müdahale etmek yerine, onu oluşturan unsurların ayrıştırılması, ilişkilerinin tanımlanması ve yeniden birleştirilmesiyle aranır.
+
+### 2\. Temel işlemler
+
+* Nokta: Tanımlanabilir en küçük işlem veya durum birimidir.
+
+* Çizgi: Noktalar arasındaki yönlü ilişkiyi temsil eder.
+
+* Ayrışım: Bütünün çözümlenebilir alt parçalara ayrılmasıdır.
+
+* Birleşim: Alt parçaların ilişkileri korunarak yeniden bütünleştirilmesidir.
+
+* Yönelim: Bir durumdan başka bir duruma geçişin belirlenmesidir.
+
+* Akış: Durumlar arasındaki geçişlerin sürekliliğidir.
+
+* İzdüşüm: Soyut bir yapının, ilgili problem alanında ölçülebilir ve doğrulanabilir bir temsile dönüştürülmesidir.
+
+### 3\. Tek yönlü izdüşüm
+
+Her problem kendi alanına özgü bir izdüşüm üzerinden çözümlenir. İzdüşüm, çözüm için gerekli özellikleri korumalı ve ulaşılan sonucun başlangıç problemiyle tutarlılığı gösterilebilmelidir.
+
+### 4\. Kural mekanizması
+
+* Kurallar yalnızca gerekli temel işlemleri tanımlar.
+
+* Kurallar adaptif değildir.
+
+* Ödül ve ceza mekanizması kullanılmaz.
+
+* Gereksiz kurallar sisteme eklenmez.
+
+* İşleme özgü aksiyonlar önceden tanımlanır.
+
+* Sonuç, kurallara zorla uydurulmaz.
+
+* Düzenlilikler, gerçekleşen işlemlerin sonuçlarından çıkarılır.
+
+### 5\. Algoritmik çözüm süreci
+
+* Problemi ve sınırlarını tanımla.
+
+* İlgili alana özgü tek yönlü izdüşümü oluştur.
+
+* Problemi noktalara ve yönlü ilişkilere ayrıştır.
+
+* Temel işlem kurallarını tanımla.
+
+* İşlemleri algoritmaya bırak.
+
+* Bağımsız parçaları mümkün olduğunda eş zamanlı çözümle.
+
+* Elde edilen sonuçları ilişkileri korunarak birleştir.
+
+* Bütünün başlangıç problemiyle tutarlılığını doğrula.
+
+* Çözümlenmemiş durumları açıkça belirle.
+
+* Sonucu bağımsız matematiksel doğrulamaya tabi tut.
+
+### 6\. Matematiksel temsil
+
+M=(S,R,P,D,J,V)
+
+* : Durumlar kümesi
+
+* : Sabit geçiş kuralları
+
+* : Tek yönlü izdüşüm
+
+* : Ayrışım işlemi
+
+* : Birleşim işlemi
+
+* : Bağımsız doğrulama işlemi
+
+Genel çözüm süreci:
+
+S \\xrightarrow{P} P(S)
+\\xrightarrow{D} \\{s_1,\\ldots,s_n\\}
+\\xrightarrow{R} \\{r_1,\\ldots,r_n\\}
+\\xrightarrow{J} B
+\\xrightarrow{V} \\text{Sonuç}
+
+### 7\. Başarı ölçütleri
+
+* Matematiksel doğruluk
+
+* Mantıksal tutarlılık
+
+* İzdüşümün gerekli özellikleri koruması
+
+* Ayrışımın eksiksizliği
+
+* Birleşimin geçerliliği
+
+* Hesaplama karmaşıklığı
+
+* Tekrarlanabilirlik
+
+* Bağımsız doğrulanabilirlik
+
+### 8\. Metodolojik ilke
+
+Bütün, kendisini oluşturan parçaların ve ilişkilerin dinamik birleşimi üzerinden çözümlenir. Çözüm önceden dayatılmaz; tanımlanmış temel işlemlerin akışı sonucunda elde edilir.
+
+Bu metodoloji genel amaçlı bir araştırma ve çözümleme çerçevesidir. Evrensel çözülebilirlik veya polinom zaman garantisi, ayrıca matematiksel olarak ispatlanmalıdır.
